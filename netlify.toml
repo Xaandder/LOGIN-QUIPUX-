@@ -1,0 +1,16 @@
+# The repo holds three independent npm projects (shared, backend, frontend) with
+# their own lockfiles and no root workspaces, so each one the site needs is
+# installed explicitly. Only the Angular frontend (and the shared package it
+# depends on) is deployed; the Express/Socket.IO backend runs elsewhere.
+[build]
+  command = "npm ci --prefix shared && npm ci --prefix frontend && npm run build:frontend"
+  publish = "frontend/dist/frontend/browser"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Angular client-side routing: serve index.html for deep links such as /play.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
