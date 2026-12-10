@@ -19,5 +19,18 @@
     "test": "npm run test:shared && npm run test:backend && npm run test:frontend",
     "db:migrate": "npm --prefix backend run db:migrate",
     "db:seed": "npm --prefix backend run db:seed"
+  },
+  "dependencies": {
+    "@netlify/database": "2.0.4",
+    "@obp/shared": "file:shared",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "cors": "2.8.6",
+    "dotenv": "17.4.2",
+    "express": "5.3.0",
+    "google-auth-library": "10.9.1",
+    "jsonwebtoken": "9.0.3",
+    "pg": "8.23.1",
+    "socket.io": "4.8.4"
   }
 }

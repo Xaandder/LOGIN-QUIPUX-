@@ -21,7 +21,8 @@ export function getPrisma(): PrismaClient {
     throw new PersistenceUnavailableError();
   }
   if (!client) {
-    const adapter = new PrismaPg({ connectionString: config.databaseUrl });
+    // Netlify cierra las conexiones salientes tras 60 s sin tráfico: se liberan antes.
+    const adapter = new PrismaPg({ connectionString: config.databaseUrl, idleTimeoutMillis: 30_000 });
     client = new PrismaClient({ adapter });
   }
   return client;

@@ -6,6 +6,18 @@ import { registerSocketHandlers } from './handlers.js';
 import { RealtimeService } from './service.js';
 import type { InterServerEvents, RealtimeDeps, RealtimeOptions, RealtimeServer, SocketData } from './types.js';
 
+/** El frontend servido desde el mismo host que el backend (p. ej. en Netlify) siempre es de confianza. */
+function isSameOrigin(origin: string, host: string | undefined): boolean {
+  if (!host) {
+    return false;
+  }
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
 export const DEFAULT_RECONNECT_GRACE_MS = 60_000;
 /** Tamaño máximo de un mensaje entrante (32 KB). El mayor mensaje legítimo ronda el centenar de bytes. */
 export const MAX_MESSAGE_BYTES = 32 * 1024;
@@ -41,7 +53,7 @@ export function createRealtimeServer(
       // upgrade cuyo Origin no esté permitido. Sin cabecera Origin (clientes no navegador) se permite.
       allowRequest: (req, callback) => {
         const origin = req.headers.origin;
-        callback(null, origin === undefined || allowedOrigins.has(origin));
+        callback(null, origin === undefined || allowedOrigins.has(origin) || isSameOrigin(origin, req.headers.host));
       },
     },
   );

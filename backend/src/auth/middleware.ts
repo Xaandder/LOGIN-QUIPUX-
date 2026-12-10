@@ -1,6 +1,6 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import type { ApiError } from '@obp/shared';
-import { config, isPersistenceConfigured } from '../config.js';
+import { config, isPersistenceConfigured, isTrustedOrigin } from '../config.js';
 import { upsertSupabaseUser } from '../persistence/users.js';
 import { getSessionUserId } from './session.js';
 import { readBearerToken, verifySupabaseAccessToken } from './supabase.js';
@@ -134,7 +134,7 @@ export const requireTrustedOrigin: RequestHandler = (req, res, next) => {
     return;
   }
   const origin = req.headers.origin;
-  if (origin && !config.corsOrigins.includes(origin)) {
+  if (origin && !isTrustedOrigin(origin, req.headers.host)) {
     const body: ApiError = { error: 'ORIGIN_NOT_ALLOWED', message: 'Origen no permitido.' };
     res.status(403).json(body);
     return;

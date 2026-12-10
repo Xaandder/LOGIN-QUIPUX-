@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { getConnectionString } from '@netlify/database';
 
 // Node 24 permite cargar .env sin dependencias. En pruebas no se lee el .env real:
 // cada test declara sus propias variables y así no depende de la configuración local.
@@ -21,9 +22,32 @@ function list(value: string | undefined): string[] {
     .filter((item) => item.length > 0);
 }
 
-const corsOrigins = list(process.env['CORS_ORIGIN'] ?? process.env['CORS_ORIGINS']);
+// En pruebas se ignora el entorno de Netlify, igual que el .env local.
+const isTest = process.env['NODE_ENV'] === 'test';
+
+/** Cadena de Netlify Database si el proyecto la tiene (Netlify la inyecta en el despliegue). */
+function netlifyDatabaseUrl(): string | null {
+  if (isTest) {
+    return null;
+  }
+  try {
+    return getConnectionString();
+  } catch {
+    return null;
+  }
+}
+
+/** URLs públicas del despliegue en Netlify (producción, rama o deploy preview), si existen. */
+const netlifyOrigins = (isTest ? [] : [process.env['URL'], process.env['DEPLOY_PRIME_URL'], process.env['DEPLOY_URL']])
+  .map((value) => value?.trim().replace(/\/+$/, ''))
+  .filter((value): value is string => Boolean(value));
+
+const configuredOrigins = list(process.env['CORS_ORIGIN'] ?? process.env['CORS_ORIGINS']);
+const corsOrigins: string[] = [
+  ...new Set([...(configuredOrigins.length > 0 ? configuredOrigins : [DEFAULT_CORS_ORIGIN]), ...netlifyOrigins]),
+];
 const frontendUrl = process.env['FRONTEND_URL']?.trim() || DEFAULT_CORS_ORIGIN;
-const databaseUrl = process.env['DATABASE_URL']?.trim() || null;
+const databaseUrl = process.env['DATABASE_URL']?.trim() || netlifyDatabaseUrl();
 const jwtSecret = process.env['JWT_SECRET']?.trim() || null;
 const googleClientId = process.env['GOOGLE_CLIENT_ID']?.trim() || null;
 const googleClientSecret = process.env['GOOGLE_CLIENT_SECRET']?.trim() || null;
@@ -34,7 +58,7 @@ const supabasePublishableKey = process.env['SUPABASE_PUBLISHABLE_KEY']?.trim() |
 
 export const config = {
   port: Number(process.env['PORT']) || 3000,
-  corsOrigins: corsOrigins.length > 0 ? corsOrigins : [DEFAULT_CORS_ORIGIN],
+  corsOrigins,
   frontendUrl,
   databaseUrl,
   jwtSecret,
@@ -78,4 +102,22 @@ export function isAuthConfigured(): boolean {
 /** La persistencia online solo se activa con una cadena de PostgreSQL. */
 export function isPersistenceConfigured(): boolean {
   return config.databaseUrl !== null;
+}
+
+/**
+ * Un Origin es de confianza si está en la lista blanca o si coincide con el propio host
+ * de la petición (frontend y backend servidos desde el mismo dominio, como en Netlify).
+ */
+export function isTrustedOrigin(origin: string, host: string | undefined): boolean {
+  if (config.corsOrigins.includes(origin)) {
+    return true;
+  }
+  if (!host) {
+    return false;
+  }
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
 }

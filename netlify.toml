@@ -1,0 +1,69 @@
+# The repo holds three independent npm projects (shared, backend, frontend) with
+# their own lockfiles and no root workspaces, so each one is installed explicitly.
+# - frontend (Angular) is published as static files.
+# - backend (Express + Socket.IO + Prisma) runs on Netlify Server through
+#   netlify/server/index.mjs, which loads the compiled backend/dist.
+#   The root package.json lists the backend's runtime dependencies (same pinned
+#   versions as backend/package-lock.json) so the server bundler, which resolves
+#   packages from the repository root, can include them.
+[build]
+  command = "npm ci && npm ci --prefix shared && npm ci --prefix backend && npm ci --prefix frontend && npm run build"
+  publish = "frontend/dist/frontend/browser"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Netlify Database applies the backend's existing Prisma migrations on each deploy.
+# (`database` is read by the build; `db` by the Netlify CLI's `netlify db` commands.)
+[database.migrations]
+  path = "backend/prisma/migrations"
+
+[db.migrations]
+  path = "backend/prisma/migrations"
+
+# Angular client-side routes. Rewrites run before Netlify Server, so a catch-all
+# "/*" would swallow /api and /socket.io; only the app's own routes are listed.
+[[redirects]]
+  from = "/menu"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/play"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/play/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/characters"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/stats"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/settings"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/auth/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/profile"
+  to = "/index.html"
+  status = 200
