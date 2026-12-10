@@ -1,16 +1,66 @@
 # The repo holds three independent npm projects (shared, backend, frontend) with
-# their own lockfiles and no root workspaces, so each one the site needs is
-# installed explicitly. Only the Angular frontend (and the shared package it
-# depends on) is deployed; the Express/Socket.IO backend runs elsewhere.
+# their own lockfiles and no root workspaces, so each one is installed explicitly.
+# - frontend (Angular) is published as static files.
+# - backend (Express + Socket.IO + Prisma) runs on Netlify Server through
+#   netlify/server/index.mjs, which loads the compiled backend/dist.
 [build]
-  command = "npm ci --prefix shared && npm ci --prefix frontend && npm run build:frontend"
+  command = "npm ci --prefix shared && npm ci --prefix backend && npm ci --prefix frontend && npm run build"
   publish = "frontend/dist/frontend/browser"
 
 [build.environment]
   NODE_VERSION = "24"
 
-# Angular client-side routing: serve index.html for deep links such as /play.
+# Netlify Database applies the backend's existing Prisma migrations on each deploy.
+# (`database` is read by the build; `db` by the Netlify CLI's `netlify db` commands.)
+[database.migrations]
+  path = "backend/prisma/migrations"
+
+[db.migrations]
+  path = "backend/prisma/migrations"
+
+# Angular client-side routes. Rewrites run before Netlify Server, so a catch-all
+# "/*" would swallow /api and /socket.io; only the app's own routes are listed.
 [[redirects]]
-  from = "/*"
+  from = "/menu"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/play"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/play/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/characters"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/stats"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/settings"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/auth/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/profile"
   to = "/index.html"
   status = 200

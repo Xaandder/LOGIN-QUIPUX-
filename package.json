@@ -19,5 +19,8 @@
     "test": "npm run test:shared && npm run test:backend && npm run test:frontend",
     "db:migrate": "npm --prefix backend run db:migrate",
     "db:seed": "npm --prefix backend run db:seed"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4"
   }
 }
