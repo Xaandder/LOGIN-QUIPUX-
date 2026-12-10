@@ -1,0 +1,90 @@
+:host {
+  display: block;
+}
+
+.battle-page {
+  gap: 0.8rem;
+}
+
+.battle-page__header {
+  display: grid;
+  gap: 0.35rem;
+  position: relative;
+}
+
+.battle-page__titles {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.battle-page__title {
+  font-size: clamp(1.5rem, 4.8vw, 2.4rem);
+}
+
+.battle-page__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.battle-wrap {
+  position: relative;
+}
+
+.pause {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1rem;
+  border: 3px solid var(--gold);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(245, 184, 46, 0.16), transparent 40%),
+    rgba(4, 10, 20, 0.94);
+  text-align: center;
+  animation: fade-in 0.25s ease-out;
+}
+
+.pause__title {
+  color: var(--gold);
+  font-size: clamp(2rem, 8vw, 3rem);
+  text-shadow: 0 4px 0 var(--ink);
+}
+
+.pause__actions {
+  display: grid;
+  gap: 0.45rem;
+  width: min(100%, 340px);
+  margin-top: 0.3rem;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.battle-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battle-page__badges {
+    transition: none;
+  }
+}

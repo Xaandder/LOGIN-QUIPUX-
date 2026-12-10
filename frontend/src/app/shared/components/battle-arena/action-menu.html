@@ -1,0 +1,25 @@
+<section class="actions" aria-labelledby="actions-title">
+  <h2 id="actions-title" class="actions__title">Acciones</h2>
+  @if (hint()) {
+    <p class="actions__hint" role="status">{{ hint() }}</p>
+  }
+  <div class="actions__grid">
+    @for (item of items(); track item.key) {
+      <button
+        type="button"
+        class="action"
+        [class.action--ultimate]="item.ultimate"
+        [disabled]="item.disabled"
+        (click)="chosen.emit(item.action)"
+      >
+        <span class="action__letter" aria-hidden="true">{{ item.letter }}</span>
+        <span class="action__body">
+          <span class="action__name">{{ item.name }}</span>
+          <span class="action__meta">{{ item.meta }}</span>
+        </span>
+      </button>
+    } @empty {
+      <p class="actions__hint">Sin acciones disponibles.</p>
+    }
+  </div>
+</section>

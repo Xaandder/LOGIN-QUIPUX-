@@ -1,0 +1,37 @@
+:host {
+  display: block;
+}
+
+.log {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: 2px solid rgba(245, 184, 46, 0.55);
+  background: #0b1426;
+  box-shadow: 4px 4px 0 #050b16;
+}
+
+.log__title {
+  font-size: 1.1rem;
+  color: var(--gold);
+}
+
+.log__list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0 0 0 1.2rem;
+  max-height: 11rem;
+  overflow-y: auto;
+  font-size: 0.92rem;
+}
+
+.log__list li::marker {
+  color: var(--gold);
+}
+
+.log__empty {
+  color: var(--muted);
+  list-style: none;
+}

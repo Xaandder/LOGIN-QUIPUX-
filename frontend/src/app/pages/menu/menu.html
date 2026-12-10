@@ -1,0 +1,112 @@
+<main class="menu-page">
+  <section class="menu-hero" aria-labelledby="menu-title">
+    <div class="menu-hero__backdrop" aria-hidden="true"></div>
+    <div class="menu-hero__content">
+      <p class="game-kicker">Grand Line · Combate por turnos</p>
+      <h1 id="menu-title" class="menu-hero__title">
+        One Piece
+        <span class="menu-hero__accent">Battle Arena</span>
+      </h1>
+      <p class="menu-hero__lead">
+        Doce piratas, frutas del Diablo, Haki y una arena 2D. Duelos contra la CPU o partidas online con
+        salas privadas y emparejamiento.
+      </p>
+
+      <div class="menu-hero__status" aria-label="Estado de la aplicación">
+        <span class="game-chip" [class.game-chip--ok]="auth.server() === 'online'" [class.game-chip--danger]="auth.server() === 'offline'">
+          {{ serverChip() }}
+        </span>
+        <span class="game-chip" [class.game-chip--ok]="auth.isAuthenticated()">
+          {{ auth.isAuthenticated() ? 'Sesión: ' + (auth.me()?.user.displayName ?? 'jugador') : 'Sin sesión' }}
+        </span>
+        @if (auth.isAuthenticated()) {
+          <span class="game-chip game-chip--warn">{{ auth.me()?.stats.wins ?? 0 }} victorias online</span>
+        }
+      </div>
+
+      <div class="menu-hero__actions">
+        <a class="game-button menu-cta menu-cta--cpu" routerLink="/play/local">
+          <span class="menu-cta__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" focusable="false">
+              <ellipse cx="24" cy="29" rx="20" ry="6" fill="#b97718" />
+              <path d="M9 27c0-11 6-18 15-18s15 7 15 18c-4 4-10 6-15 6s-11-2-15-6Z" fill="#f7d777" />
+              <path d="M10 23c4-3 9-5 14-5s10 2 14 5l-1 5c-4 2-8 3-13 3s-9-1-13-3Z" fill="#d52b2b" />
+              <path d="M15 17c5-3 13-3 18 0" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".7" />
+            </svg>
+          </span>
+          <span class="menu-cta__body">
+            <span class="menu-cta__label">Jugar contra CPU</span>
+            <span class="menu-cta__meta">Individual · 3 dificultades</span>
+          </span>
+          <span class="menu-cta__arrow" aria-hidden="true">›</span>
+        </a>
+
+        <a class="game-button menu-cta menu-cta--online" routerLink="/play/online">
+          <span class="menu-cta__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" focusable="false">
+              <circle cx="24" cy="24" r="18" fill="#0c3352" stroke="#8ef0ff" stroke-width="3" />
+              <circle cx="24" cy="24" r="11" fill="none" stroke="#54c8ff" stroke-width="2" opacity=".8" />
+              <path d="M24 6v36M6 24h36M12 12c7 5 17 5 24 0M12 36c7-5 17-5 24 0" fill="none" stroke="#bff4ff" stroke-width="2" opacity=".75" />
+              <path d="m24 14 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#ffd54f" />
+            </svg>
+          </span>
+          <span class="menu-cta__body">
+            <span class="menu-cta__label">Jugar online</span>
+            <span class="menu-cta__meta">{{ auth.isAuthenticated() ? 'Salas y emparejamiento' : 'Inicia sesión para jugar' }}</span>
+          </span>
+          <span class="menu-cta__arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+
+      <nav class="menu-links" aria-label="Opciones del menú">
+        <a class="menu-link menu-link--red" routerLink="/characters">
+          <span class="menu-link__badge" aria-hidden="true">P</span>
+          <span class="menu-link__body"><span>Personajes</span><small>Catálogo y desbloqueos</small></span>
+        </a>
+        <a class="menu-link menu-link--green" routerLink="/play/wifi">
+          <span class="menu-link__badge" aria-hidden="true">W</span>
+          <span class="menu-link__body"><span>Wi-Fi local</span><small>Misma red, sin cuenta</small></span>
+        </a>
+        <a class="menu-link menu-link--blue" routerLink="/stats">
+          <span class="menu-link__badge" aria-hidden="true">E</span>
+          <span class="menu-link__body"><span>Estadísticas</span><small>Historial y progreso</small></span>
+        </a>
+        <a class="menu-link menu-link--purple" routerLink="/settings">
+          <span class="menu-link__badge" aria-hidden="true">C</span>
+          <span class="menu-link__body"><span>Configuración</span><small>Nombre, dificultad y animaciones</small></span>
+        </a>
+        @if (auth.isAuthenticated()) {
+          <a class="menu-link menu-link--gold" routerLink="/profile">
+            <span class="menu-link__badge" aria-hidden="true">ID</span>
+            <span class="menu-link__body"><span>Perfil</span><small>Tu cuenta y desbloqueos</small></span>
+          </a>
+          <button type="button" class="menu-link menu-link--danger menu-link--button" [disabled]="loggingOut()" (click)="logout()">
+            <span class="menu-link__badge" aria-hidden="true">×</span>
+            <span class="menu-link__body"><span>{{ loggingOut() ? 'Cerrando…' : 'Cerrar sesión' }}</span><small>Se conserva tu cuenta</small></span>
+          </button>
+        } @else {
+          <a class="menu-link menu-link--orange" routerLink="/login">
+            <span class="menu-link__badge" aria-hidden="true">G</span>
+            <span class="menu-link__body"><span>Iniciar sesión</span><small>Google · perfil online</small></span>
+          </a>
+        }
+      </nav>
+
+      @if (logoutError(); as message) {
+        <p class="alert alert--error" role="alert">{{ message }}</p>
+      }
+      @if (auth.server() === 'offline') {
+        <p class="alert alert--error" role="alert">
+          El servidor no responde. Puedes jugar contra la CPU y ver tu progreso guardado en este navegador; el
+          online y el perfil no están disponibles ahora.
+        </p>
+      }
+    </div>
+
+    <div class="menu-hero__fighters" aria-hidden="true">
+      <img class="menu-fighter menu-fighter--1" src="assets/characters/monkey-d-luffy-battle.svg" alt="" />
+      <img class="menu-fighter menu-fighter--2" src="assets/characters/roronoa-zoro-battle.svg" alt="" />
+      <img class="menu-fighter menu-fighter--3" src="assets/characters/nami-battle.svg" alt="" />
+    </div>
+  </section>
+</main>

@@ -1,0 +1,98 @@
+<main class="game-shell game-shell--narrow login-page game-backdrop page-bg--cielo">
+  <header class="login-head">
+    <a class="link-back" routerLink="/">← Menú</a>
+    <p class="game-kicker">Acceso · Google OAuth</p>
+    <h1 class="game-title">Entra en la <span class="game-title--gold">arena</span></h1>
+    <p class="page__lead">
+      La sesión es necesaria para el combate online, el perfil y las recompensas guardadas. El modo contra CPU
+      funciona sin cuenta.
+    </p>
+  </header>
+
+  <section class="login-card game-panel" aria-labelledby="google-title">
+    <div class="login-card__mark" aria-hidden="true">G</div>
+    <div class="login-card__body">
+      <h2 id="google-title" class="game-panel__title">Cuenta de Google</h2>
+      <p class="hint">El backend valida el token de Google; Angular nunca recibe el Client Secret.</p>
+    </div>
+
+    @if (callbackFailed) {
+      <p class="alert alert--error" role="alert">
+        No se pudo completar el inicio de sesión. Inténtalo de nuevo.
+      </p>
+    }
+
+    @if (loginFailed()) {
+      <p class="alert alert--error" role="alert">
+        No se pudo iniciar el flujo de Google. Revisa la configuración del servidor e inténtalo de nuevo.
+      </p>
+    }
+
+    @switch (auth.server()) {
+      @case ('offline') {
+        <p class="alert alert--error" role="alert">
+          No hay conexión con el servidor. El inicio de sesión no está disponible ahora.
+        </p>
+        <button type="button" class="game-button game-button--block" disabled>Iniciar sesión con Google</button>
+        <a class="game-button game-button--ghost game-button--block" routerLink="/play/local">Jugar contra CPU</a>
+      }
+      @case ('online') {
+        @if (auth.isAuthenticated()) {
+          <p class="alert alert--ok" role="status">Ya has iniciado sesión como {{ userName() }}.</p>
+          <a class="game-button game-button--block" routerLink="/">Volver al menú</a>
+          <a class="game-button game-button--ghost game-button--block" routerLink="/profile">Abrir perfil</a>
+        } @else if (auth.supabaseConfigured()) {
+          <button
+            type="button"
+            class="game-button game-button--block login-google"
+            [disabled]="signingIn() || auth.backendSupabaseConfigured() === false"
+            (click)="login()"
+          >
+            {{ signingIn() ? 'Conectando con Google…' : 'Iniciar sesión con Google' }}
+          </button>
+          <p class="hint">
+            Serás redirigido a Google y volverás a la aplicación en /auth/callback. La sesión se recupera al
+            recargar la página.
+          </p>
+          @if (auth.backendSupabaseConfigured() === false) {
+            <p class="alert alert--error" role="alert">
+              El servidor no tiene Supabase configurado (<code>SUPABASE_NOT_CONFIGURED</code>). El inicio de
+              sesión permanecerá deshabilitado hasta que el backend reciba sus credenciales.
+            </p>
+          }
+        } @else if (auth.googleConfigured()) {
+          <a class="game-button game-button--block login-google" [href]="loginUrl">Iniciar sesión con Google</a>
+          <p class="hint">Serás redirigido a Google y volverás a la aplicación al terminar.</p>
+        } @else {
+          <p class="alert alert--error" role="alert">
+            Inicio de sesión no configurado (<code>SUPABASE_NOT_CONFIGURED</code>).
+          </p>
+          @if (auth.supabaseMissingConfig.length > 0) {
+            <p class="hint">
+              Faltan en <code>environment.ts</code>: {{ auth.supabaseMissingConfig.join(', ') }}.
+            </p>
+          } @else {
+            <p class="hint">
+              El cliente de Supabase está configurado, pero el servidor no ha confirmado su configuración.
+              Revisa <code>GET /api/auth/status</code>.
+            </p>
+          }
+          <button type="button" class="game-button game-button--block" disabled>Iniciar sesión con Google</button>
+        }
+      }
+      @default {
+        <p class="alert" role="status">Comprobando el servidor…</p>
+      }
+    }
+  </section>
+
+  <section class="login-help game-panel" aria-labelledby="help-title">
+    <h2 id="help-title" class="game-panel__title">Si el acceso no está configurado</h2>
+    <p class="hint">
+      El administrador debe rellenar <code>DATABASE_URL</code>, <code>JWT_SECRET</code>,
+      <code>SUPABASE_URL</code> y <code>SUPABASE_PUBLISHABLE_KEY</code> en el backend, además de las claves
+      públicas de Supabase en <code>environment.ts</code>. Las instrucciones completas están en el README.
+    </p>
+    <a class="game-button game-button--ghost" routerLink="/play/local">Jugar contra CPU sin cuenta</a>
+  </section>
+</main>

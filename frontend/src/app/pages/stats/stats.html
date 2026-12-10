@@ -1,0 +1,96 @@
+<main class="game-shell stats-page game-backdrop page-bg--gyojin">
+  <header class="stats-head">
+    <a class="link-back" routerLink="/">← Menú</a>
+    <p class="game-kicker">Registro de combates</p>
+    <h1 class="game-title">Estadísticas</h1>
+    <p class="page__lead">
+      @if (auth.me()) {
+        Progreso de tu cuenta online. El historial se guarda en PostgreSQL y las recompensas se registran una
+        sola vez por partida.
+      } @else {
+        Progreso local de este navegador. Se cuenta desde la perspectiva de tu personaje en cada combate contra
+        la CPU.
+      }
+    </p>
+  </header>
+
+  @if (auth.me(); as me) {
+    <section class="game-panel" aria-labelledby="global-title">
+      <div class="section-head">
+        <h2 id="global-title" class="game-panel__title">Globales de tu cuenta</h2>
+        <span class="game-chip game-chip--ok">Online</span>
+      </div>
+      <dl class="stat-grid">
+        <div><dt>Victorias</dt><dd>{{ me.stats.wins }}</dd></div>
+        <div><dt>Derrotas</dt><dd>{{ me.stats.losses }}</dd></div>
+        <div><dt>Empates</dt><dd>{{ me.stats.draws }}</dd></div>
+        <div><dt>Partidas</dt><dd>{{ me.stats.matchesPlayed }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="game-panel" aria-labelledby="history-title">
+      <h2 id="history-title" class="game-panel__title">Historial de partidas</h2>
+      @if (historyError()) {
+        <p class="alert alert--error" role="alert">No se pudo cargar el historial.</p>
+      } @else if (history(); as matches) {
+        @if (matches.length === 0) {
+          <p class="hint">Todavía no hay partidas registradas.</p>
+        } @else {
+          <ul class="history">
+            @for (match of matches; track match.id) {
+              <li class="history__item">
+                <span class="game-chip" [class.game-chip--ok]="match.result === 'win'" [class.game-chip--danger]="match.result === 'loss'">{{ resultLabel(match.result) }}</span>
+                <span class="history__character">{{ characterName(match.characterId) }}</span>
+                <span class="hint">vs {{ characterName(match.opponentCharacterId) }}</span>
+                <time class="hint" [attr.datetime]="match.finishedAt">{{ formatDate(match.finishedAt) }}</time>
+              </li>
+            }
+          </ul>
+        }
+      } @else {
+        <p class="alert" role="status">Cargando historial…</p>
+      }
+    </section>
+  } @else {
+    <section class="game-panel" aria-labelledby="local-title">
+      <div class="section-head">
+        <h2 id="local-title" class="game-panel__title">Progreso local (Jugador 1)</h2>
+        <span class="game-chip game-chip--warn">CPU</span>
+      </div>
+      <p class="hint">
+        Sin sesión se muestra el progreso de este navegador desde la perspectiva de tu personaje: victorias,
+        derrotas, empates y personajes desbloqueados.
+      </p>
+      <dl class="stat-grid">
+        <div><dt>Victorias</dt><dd>{{ progress.wins() }}</dd></div>
+        <div><dt>Derrotas</dt><dd>{{ progress.losses() }}</dd></div>
+        <div><dt>Empates</dt><dd>{{ progress.draws() }}</dd></div>
+        <div><dt>Partidas</dt><dd>{{ progress.matchesPlayed() }}</dd></div>
+        <div class="stat-grid__wide"><dt>Personajes desbloqueados</dt><dd>{{ localUnlocked() }}</dd></div>
+      </dl>
+      <a class="game-button game-button--ghost" routerLink="/login">Iniciar sesión para ver tu cuenta online</a>
+    </section>
+
+    <section class="game-panel" aria-labelledby="local-history-title">
+      <h2 id="local-history-title" class="game-panel__title">Historial local</h2>
+      @if (localMatches().length === 0) {
+        <p class="hint">Todavía no hay partidas registradas en este navegador.</p>
+      } @else {
+        <ul class="history">
+          @for (match of localMatches(); track match.battleId) {
+            <li class="history__item">
+              <span
+                class="game-chip"
+                [class.game-chip--ok]="match.outcome === 'win'"
+                [class.game-chip--danger]="match.outcome === 'loss'"
+              >{{ resultLabel(match.outcome) }}</span>
+              <span class="history__character">{{ characterName(match.characterId) }}</span>
+              <span class="hint">vs {{ characterName(match.opponentCharacterId) }}</span>
+              <time class="hint" [attr.datetime]="match.recordedAt">{{ formatDate(match.recordedAt) }}</time>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+</main>

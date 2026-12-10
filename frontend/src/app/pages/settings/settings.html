@@ -1,0 +1,91 @@
+<main class="game-shell game-shell--narrow settings-page game-backdrop page-bg--baratie">
+  <header class="settings-head">
+    <a class="link-back" routerLink="/">← Menú</a>
+    <p class="game-kicker">Sistema · Preferencias</p>
+    <h1 class="game-title">Configuración</h1>
+    <p class="page__lead">
+      Estos ajustes se guardan en este navegador. El modo online y las recompensas dependen de tu cuenta y del
+      servidor, no de esta pantalla.
+    </p>
+  </header>
+
+  <section class="game-panel" aria-labelledby="identity-settings">
+    <h2 id="identity-settings" class="game-panel__title">Jugador local</h2>
+    <label class="field">
+      <span class="field__label">Nombre visible contra la CPU</span>
+      <input class="input" maxlength="24" [(ngModel)]="playerName" name="playerName" autocomplete="nickname" />
+    </label>
+    <p class="hint">Se usará en la preparación del combate individual. No cambia el nombre de tu cuenta online.</p>
+  </section>
+
+  <section class="game-panel" aria-labelledby="difficulty-settings">
+    <h2 id="difficulty-settings" class="game-panel__title">Dificultad de la CPU</h2>
+    <div class="choice-row" role="group" aria-label="Dificultad por defecto">
+      @for (item of difficulties; track item.id) {
+        <button
+          type="button"
+          class="choice"
+          [class.choice--active]="difficulty() === item.id"
+          [attr.aria-pressed]="difficulty() === item.id"
+          (click)="setDifficulty(item.id)"
+        >
+          {{ item.name }}
+        </button>
+      }
+    </div>
+    <p class="hint">
+      La dificultad cambia las decisiones de la IA, nunca sus estadísticas, energía o daño.
+    </p>
+  </section>
+
+  <section class="game-panel" aria-labelledby="motion-settings">
+    <h2 id="motion-settings" class="game-panel__title">Animaciones</h2>
+    <button
+      type="button"
+      class="switch"
+      role="switch"
+      [attr.aria-checked]="!reduceMotion()"
+      (click)="toggleMotion()"
+    >
+      <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+      <span>{{ reduceMotion() ? 'Animaciones reducidas' : 'Animaciones activas' }}</span>
+    </button>
+    <p class="hint">
+      Si tu equipo o tu vista prefieren menos movimiento, desactiva las entradas, impactos y efectos. La
+      información del combate se mantiene completa.
+    </p>
+  </section>
+
+  <section class="game-panel" aria-labelledby="online-settings">
+    <h2 id="online-settings" class="game-panel__title">Conexión online</h2>
+    <div class="status-list">
+      <p>
+        <span class="game-chip" [class.game-chip--ok]="auth.supabaseConfigured()" [class.game-chip--danger]="!auth.supabaseConfigured()">
+          Cliente Supabase: {{ auth.supabaseConfigured() ? 'configurado' : 'sin configurar' }}
+        </span>
+      </p>
+      <p>
+        <span class="game-chip" [class.game-chip--ok]="auth.backendSupabaseConfigured()" [class.game-chip--danger]="auth.backendSupabaseConfigured() === false">
+          Servidor: {{ auth.backendSupabaseConfigured() === null ? 'comprobando' : auth.backendSupabaseConfigured() ? 'listo' : 'sin configurar' }}
+        </span>
+      </p>
+      <p>
+        <span class="game-chip" [class.game-chip--ok]="auth.isAuthenticated()">
+          {{ auth.isAuthenticated() ? 'Sesión iniciada' : 'Sin sesión online' }}
+        </span>
+      </p>
+    </div>
+    @if (!auth.isAuthenticated()) {
+      <a class="game-button game-button--ghost" routerLink="/login">Iniciar sesión</a>
+    } @else {
+      <a class="game-button game-button--ghost" routerLink="/profile">Abrir perfil</a>
+    }
+  </section>
+
+  <div class="settings-actions">
+    <button type="button" class="game-button" (click)="save()">Guardar preferencias</button>
+    @if (saved()) {
+      <p class="alert alert--ok" role="status">Preferencias guardadas.</p>
+    }
+  </div>
+</main>

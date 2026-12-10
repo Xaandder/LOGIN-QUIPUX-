@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Fondo marino con arrecife de coral, burbujas y luz azul">
+  <defs>
+    <linearGradient id="gy-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#03182b"/>
+      <stop offset=".32" stop-color="#073b59"/>
+      <stop offset=".62" stop-color="#0a5f76"/>
+      <stop offset=".86" stop-color="#0b6b78"/>
+      <stop offset="1" stop-color="#073f52"/>
+    </linearGradient>
+    <linearGradient id="gy-coral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fb3c4"/>
+      <stop offset=".5" stop-color="#2b7d99"/>
+      <stop offset="1" stop-color="#15435f"/>
+    </linearGradient>
+    <linearGradient id="gy-coralWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d98aa4"/>
+      <stop offset=".55" stop-color="#a85a83"/>
+      <stop offset="1" stop-color="#5c335e"/>
+    </linearGradient>
+    <linearGradient id="gy-sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c7d8b"/>
+      <stop offset=".5" stop-color="#1d5a6c"/>
+      <stop offset="1" stop-color="#0e3449"/>
+    </linearGradient>
+    <radialGradient id="gy-light" cx=".4" cy="0" r=".85">
+      <stop offset="0" stop-color="#bff6ff" stop-opacity=".35"/>
+      <stop offset=".45" stop-color="#7ad9ea" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#7ad9ea" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gy-bubble" cx=".35" cy=".3" r=".7">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#bff6ff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#8fe6f5" stop-opacity=".04"/>
+    </radialGradient>
+    <radialGradient id="gy-vignette" cx=".5" cy=".52" r=".72">
+      <stop offset=".5" stop-color="#02101c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02101c" stop-opacity=".62"/>
+    </radialGradient>
+
+    <g id="gy-fan">
+      <path d="M0 0 Q-64 -42 -96 -104 M0 0 Q-26 -58 -34 -122 M0 0 Q12 -64 8 -126 M0 0 Q48 -52 70 -110 M0 0 Q72 -20 104 -48" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-96 -104 q-18 -14 -26 -34 M-34 -122 q-4 -22 4 -40 M8 -126 q10 -18 26 -26 M70 -110 q20 -8 36 -4 M104 -48 q18 2 30 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- capa 0: agua -->
+  <rect width="1600" height="900" fill="url(#gy-water)"/>
+  <rect width="1600" height="900" fill="url(#gy-light)"/>
+
+  <!-- capa 1: rayos de luz -->
+  <g fill="#c8f7ff" opacity=".075">
+    <path d="M420 0 L560 0 L700 900 L470 900Z"/>
+    <path d="M680 0 L760 0 L840 900 L740 900Z"/>
+    <path d="M930 0 L1030 0 L960 900 L840 900Z"/>
+  </g>
+  <g stroke="#d9fbff" stroke-width="3" fill="none" opacity=".12">
+    <path d="M280 120 q80 26 160 0 t160 0 t160 0 t160 0"/>
+    <path d="M180 200 q90 28 180 0 t180 0 t180 0"/>
+    <path d="M420 290 q90 26 180 0 t180 0 t180 0"/>
+  </g>
+
+  <!-- capa 2: ciudad de coral lejana -->
+  <g fill="#0d4763" opacity=".75">
+    <path d="M140 700 Q160 520 230 460 Q300 520 320 700Z"/>
+    <path d="M250 700 Q260 560 330 500 Q406 566 416 700Z"/>
+    <path d="M360 700 Q370 600 430 556 Q494 604 500 700Z"/>
+    <path d="M1180 700 Q1200 520 1270 460 Q1340 520 1360 700Z"/>
+    <path d="M1290 700 Q1300 566 1370 506 Q1446 570 1456 700Z"/>
+    <path d="M1400 700 Q1410 606 1470 560 Q1534 610 1540 700Z"/>
+  </g>
+  <g fill="#2ba3b7" opacity=".28">
+    <path d="M206 470 Q240 420 274 470 Q240 500 206 470Z"/>
+    <path d="M1280 470 Q1314 418 1350 470 Q1314 502 1280 470Z"/>
+  </g>
+
+  <!-- capa 3: corales medios -->
+  <g color="#2f8da6" opacity=".9">
+    <use href="#gy-fan" transform="translate(70 700) scale(1.7)"/>
+    <use href="#gy-fan" transform="translate(290 710) scale(1.25)"/>
+    <use href="#gy-fan" transform="translate(1530 700) scale(1.7) scale(-1 1)"/>
+    <use href="#gy-fan" transform="translate(1310 712) scale(1.25) scale(-1 1)"/>
+  </g>
+  <g fill="#1d6a83" opacity=".85">
+    <path d="M-20 720 Q20 600 66 540 Q78 620 108 700 Q70 736 -20 742Z"/>
+    <path d="M1560 718 Q1520 598 1478 538 Q1466 618 1438 700 Q1478 736 1560 742Z"/>
+  </g>
+  <g fill="#c47392" opacity=".7">
+    <path d="M170 724 q-22 -92 18 -142 q6 76 30 128 q28 -20 48 -8 q-20 28 -44 38 q22 10 28 26 q-44 8 -80 -42Z"/>
+    <path d="M1376 726 q22 -92 -18 -142 q-6 76 -30 128 q-28 -20 -48 -8 q20 28 44 38 q-22 10 -28 26 q44 8 80 -42Z"/>
+  </g>
+  <g fill="#2f7f92" opacity=".8">
+    <path d="M480 742 q-18 -60 6 -100 q22 42 42 60 q14 -20 30 -18 q-6 34 -26 52Z"/>
+    <path d="M1096 742 q18 -60 -6 -100 q-22 42 -42 60 q-14 -20 -30 -18 q6 34 26 52Z"/>
+  </g>
+
+  <!-- capa 4: burbujas grandes -->
+  <g>
+    <circle cx="378" cy="300" r="56" fill="url(#gy-bubble)" stroke="#c9f7ff" stroke-opacity=".32" stroke-width="3"/>
+    <circle cx="348" cy="282" r="12" fill="#ffffff" opacity=".28"/>
+    <circle cx="1218" cy="352" r="76" fill="url(#gy-bubble)" stroke="#c9f7ff" stroke-opacity=".3" stroke-width="3"/>
+    <circle cx="1186" cy="326" r="16" fill="#ffffff" opacity=".24"/>
+    <circle cx="1312" cy="226" r="34" fill="url(#gy-bubble)" stroke="#c9f7ff" stroke-opacity=".28" stroke-width="2"/>
+    <circle cx="250" cy="460" r="24" fill="url(#gy-bubble)" stroke="#c9f7ff" stroke-opacity=".28" stroke-width="2"/>
+    <circle cx="1436" cy="470" r="44" fill="url(#gy-bubble)" stroke="#c9f7ff" stroke-opacity=".24" stroke-width="2"/>
+  </g>
+
+  <!-- capa 5: lecho marino -->
+  <path d="M0 720 Q240 684 500 708 T1000 704 T1600 722 V900 H0Z" fill="url(#gy-sand)"/>
+  <path d="M0 780 Q260 750 520 772 T1040 768 T1600 786 V900 H0Z" fill="#0b2c40" opacity=".62"/>
+  <g fill="#3d9aa8" opacity=".35">
+    <ellipse cx="260" cy="806" rx="160" ry="18"/>
+    <ellipse cx="1340" cy="836" rx="190" ry="20"/>
+    <ellipse cx="760" cy="868" rx="220" ry="22"/>
+  </g>
+  <g fill="#1b5c72" opacity=".8">
+    <path d="M112 900 q-6 -80 20 -128 q18 44 22 128Z"/>
+    <path d="M148 900 q12 -66 -2 -112 q26 30 42 112Z"/>
+    <path d="M1454 900 q6 -86 -20 -134 q-18 48 -22 134Z"/>
+    <path d="M1418 900 q-12 -70 2 -116 q-26 32 -42 116Z"/>
+  </g>
+  <g fill="#d98aa4" opacity=".55">
+    <path d="M640 900 q-20 -60 6 -98 q22 40 36 98Z"/>
+    <path d="M964 900 q20 -60 -6 -98 q-22 40 -36 98Z"/>
+  </g>
+  <g fill="#8fe6f5" opacity=".35">
+    <ellipse cx="520" cy="842" rx="18" ry="7"/>
+    <ellipse cx="1086" cy="852" rx="16" ry="6"/>
+  </g>
+
+  <!-- capa 6: peces y primer plano -->
+  <g fill="#8fe6f5" opacity=".4">
+    <path d="M120 250 q26 -18 52 0 q-26 18 -52 0Z"/>
+    <path d="M132 250 l-20 -12 v24Z"/>
+    <path d="M1500 300 q24 -16 48 0 q-24 16 -48 0Z"/>
+    <path d="M1512 300 l-18 -11 v22Z"/>
+    <path d="M1360 596 q20 -14 40 0 q-20 14 -40 0Z"/>
+  </g>
+  <g fill="#0a3145" opacity=".85">
+    <path d="M0 900 V792 Q54 770 92 806 Q120 834 112 900Z"/>
+    <path d="M1600 900 V796 Q1548 774 1510 810 Q1482 838 1492 900Z"/>
+  </g>
+  <g fill="#bff6ff" opacity=".3">
+    <circle cx="90" cy="760" r="7"/>
+    <circle cx="126" cy="704" r="4"/>
+    <circle cx="1510" cy="748" r="8"/>
+    <circle cx="1472" cy="688" r="5"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#gy-vignette)"/>
+</svg>

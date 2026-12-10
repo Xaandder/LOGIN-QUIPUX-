@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Cubierta de madera de un restaurante barco frente al mar abierto">
+  <defs>
+    <linearGradient id="ba-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d3459"/>
+      <stop offset=".38" stop-color="#327ba3"/>
+      <stop offset=".68" stop-color="#8dc4d9"/>
+      <stop offset="1" stop-color="#e3f1f3"/>
+    </linearGradient>
+    <linearGradient id="ba-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b8fae"/>
+      <stop offset=".55" stop-color="#1f6488"/>
+      <stop offset="1" stop-color="#0d3856"/>
+    </linearGradient>
+    <linearGradient id="ba-deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9773f"/>
+      <stop offset=".45" stop-color="#7f5229"/>
+      <stop offset="1" stop-color="#3f2714"/>
+    </linearGradient>
+    <linearGradient id="ba-wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9975c"/>
+      <stop offset=".55" stop-color="#9a6735"/>
+      <stop offset="1" stop-color="#5c3a1e"/>
+    </linearGradient>
+    <linearGradient id="ba-cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f0de"/>
+      <stop offset=".65" stop-color="#dcc9a4"/>
+      <stop offset="1" stop-color="#a98f68"/>
+    </linearGradient>
+    <radialGradient id="ba-sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#ffe8a8" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#ffdf95" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ba-vignette" cx=".5" cy=".52" r=".74">
+      <stop offset=".55" stop-color="#07131f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#07131f" stop-opacity=".45"/>
+    </radialGradient>
+  </defs>
+
+  <!-- capa 0: cielo -->
+  <rect width="1600" height="900" fill="url(#ba-sky)"/>
+  <circle cx="1080" cy="130" r="260" fill="url(#ba-sun)"/>
+  <circle cx="1080" cy="130" r="62" fill="#fff5d6" opacity=".9"/>
+  <g fill="#f7fcff" opacity=".72">
+    <ellipse cx="300" cy="180" rx="160" ry="34"/>
+    <ellipse cx="430" cy="158" rx="96" ry="24"/>
+    <ellipse cx="1030" cy="120" rx="140" ry="26"/>
+    <ellipse cx="1180" cy="150" rx="90" ry="20"/>
+    <ellipse cx="620" cy="70" rx="120" ry="22" opacity=".6"/>
+  </g>
+
+  <!-- capa 1: mar y velas lejanas -->
+  <rect y="536" width="1600" height="220" fill="url(#ba-sea)"/>
+  <path d="M0 536 Q200 522 400 536 T800 534 T1200 538 T1600 532 V560 H0Z" fill="#cfe9f2" opacity=".35"/>
+  <g stroke="#d9f3fb" stroke-width="4" fill="none" opacity=".38">
+    <path d="M620 596 q60 -16 120 0 t120 0"/>
+    <path d="M960 640 q60 -16 120 0 t120 0"/>
+    <path d="M760 676 q60 -16 120 0 t120 0"/>
+    <path d="M420 660 q50 -14 100 0 t100 0" opacity=".7"/>
+  </g>
+  <g fill="#0f425f" opacity=".55">
+    <path d="M1000 520 L1030 464 L1060 520Z"/>
+    <path d="M1024 520 V436 h10 v84Z"/>
+    <path d="M1120 520 L1146 474 L1172 520Z"/>
+    <path d="M1140 520 V452 h8 v68Z"/>
+  </g>
+  <path d="M1180 536 Q1320 506 1450 530 Q1540 546 1600 540 V560 L1180 560Z" fill="#1f5b62" opacity=".45"/>
+
+  <!-- capa 2: baratie (restaurante barco) a la izquierda -->
+  <g>
+    <path d="M-80 660 Q-30 570 80 540 L340 540 L392 502 L420 540 L332 600 L330 660Z" fill="url(#ba-wood)"/>
+    <ellipse cx="170" cy="382" rx="214" ry="154" fill="url(#ba-wood)"/>
+    <path d="M160 262 Q250 226 330 282 Q292 330 330 378 Q280 420 322 470 Q238 502 148 470 Q92 428 120 372 Q86 318 160 262Z" fill="#b98549" opacity=".55"/>
+    <path d="M286 366 Q390 392 414 468 Q340 486 286 438Z" fill="#3a2016"/>
+    <path d="M292 380 Q366 402 386 454 Q330 462 296 426Z" fill="#160e0b"/>
+    <g fill="#f7f0de" opacity=".9">
+      <path d="M302 398 l34 6 -80 18Z"/>
+      <path d="M308 414 l34 6 -78 18Z"/>
+    </g>
+    <circle cx="236" cy="334" r="30" fill="#f7f0de"/>
+    <circle cx="242" cy="336" r="13" fill="#1b1410"/>
+    <circle cx="247" cy="331" r="4" fill="#ffffff" opacity=".8"/>
+    <path d="M210 300 Q240 282 270 300" stroke="#5c3a1e" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g fill="none" stroke="#5c3a1e" stroke-width="5" opacity=".7">
+      <path d="M110 388 q38 -26 34 -72"/>
+      <path d="M124 430 q48 -18 52 -64"/>
+      <path d="M120 476 q56 6 74 -32"/>
+    </g>
+    <g fill="#f7f0de" opacity=".85">
+      <circle cx="316" cy="350" r="6"/>
+      <circle cx="336" cy="374" r="5"/>
+      <circle cx="320" cy="402" r="5"/>
+    </g>
+
+    <rect x="28" y="214" width="244" height="128" rx="12" fill="url(#ba-cream)" stroke="#6b4622" stroke-width="4"/>
+    <rect x="52" y="238" width="46" height="42" rx="5" fill="#2a4d63"/>
+    <rect x="116" y="238" width="46" height="42" rx="5" fill="#2a4d63"/>
+    <rect x="180" y="238" width="46" height="42" rx="5" fill="#2a4d63"/>
+    <rect x="52" y="296" width="46" height="28" rx="5" fill="#7d2b24"/>
+    <rect x="180" y="296" width="46" height="28" rx="5" fill="#7d2b24"/>
+    <path d="M-20 214 Q150 168 320 214 Q150 246 -20 214Z" fill="#8a5a2e"/>
+    <path d="M-20 214 Q150 180 320 214 L320 228 Q150 196 -20 228Z" fill="#5c3a1e" opacity=".5"/>
+    <rect x="120" y="66" width="12" height="150" fill="#5c3a1e"/>
+    <path d="M132 74 L268 126 L132 176Z" fill="#f2e7cf" opacity=".9"/>
+    <path d="M126 84 L60 132 L126 164Z" fill="#e6d7ba" opacity=".8"/>
+    <path d="M126 66 l52 -18 -10 28Z" fill="#b8402e"/>
+    <g stroke="#3f2a18" stroke-width="2" opacity=".5" fill="none">
+      <path d="M132 104 L250 146 M132 140 L238 170"/>
+    </g>
+    <g transform="translate(340 600)">
+      <path d="M0 60 V8 h32 v52Z" fill="#b98549"/>
+      <rect x="-8" y="-6" width="48" height="16" rx="6" fill="#f5b82e"/>
+      <rect x="4" y="-22" width="24" height="30" rx="8" fill="#ffd27a" opacity=".85"/>
+    </g>
+  </g>
+
+  <!-- capa 3: borda derecha y mástil -->
+  <g>
+    <path d="M1600 660 V560 L1436 560 L1428 660Z" fill="#7f5229" opacity=".8"/>
+    <g fill="#9a6735">
+      <rect x="1430" y="540" width="18" height="136" rx="4"/>
+      <rect x="1490" y="548" width="18" height="128" rx="4"/>
+      <rect x="1550" y="556" width="18" height="120" rx="4"/>
+      <path d="M1428 566 h190 v12 h-190Z"/>
+      <path d="M1434 612 q46 22 92 0 q46 -22 92 0" fill="none" stroke="#d9c09a" stroke-width="5" opacity=".7"/>
+    </g>
+    <rect x="1332" y="56" width="16" height="540" rx="6" fill="#4a2f18"/>
+    <path d="M1340 92 L1230 156 L1340 220Z" fill="#f2e7cf" opacity=".75"/>
+    <path d="M1340 92 L1444 156 L1340 220Z" fill="#e6d7ba" opacity=".62"/>
+    <path d="M1340 56 l58 -20 -10 32Z" fill="#b8402e"/>
+    <g stroke="#d5bf98" stroke-width="3" opacity=".4" fill="none">
+      <path d="M1348 120 L1230 174 M1348 168 L1230 186 M1348 120 L1452 174 M1348 168 L1452 186"/>
+    </g>
+    <path d="M1348 596 Q1450 552 1600 576" stroke="#3f2a18" stroke-width="5" fill="none" opacity=".5"/>
+  </g>
+
+  <!-- capa 4: cubierta -->
+  <path d="M0 660 Q260 636 520 652 T1040 648 T1600 664 V900 H0Z" fill="url(#ba-deck)"/>
+  <path d="M0 660 Q260 636 520 652 T1040 648 T1600 664 L1600 682 Q1040 666 520 670 T0 680Z" fill="#d9b98a" opacity=".45"/>
+  <g stroke="#3a2412" stroke-width="3" opacity=".35" fill="none">
+    <path d="M800 672 L-160 900 M800 672 L220 900 M800 672 L540 900 M800 672 L800 900 M800 672 L1060 900 M800 672 L1380 900 M800 672 L1760 900"/>
+    <path d="M0 742 Q400 714 800 726 T1600 738"/>
+    <path d="M0 808 Q400 782 800 792 T1600 804"/>
+    <path d="M0 870 Q400 848 800 858 T1600 866"/>
+  </g>
+  <g fill="#c69a62" opacity=".3">
+    <ellipse cx="300" cy="760" rx="150" ry="14"/>
+    <ellipse cx="1320" cy="792" rx="170" ry="16"/>
+  </g>
+
+  <!-- capa 5: objetos de cubierta en los bordes y viñeta -->
+  <g>
+    <g transform="translate(96 792)">
+      <path d="M-46 52 q0 -66 46 -66 q46 0 46 66Z" fill="#5c3a1e" stroke="#2f1d0e" stroke-width="4"/>
+      <path d="M-46 14 h92 M-40 34 h80" stroke="#2f1d0e" stroke-width="4" opacity=".55"/>
+      <ellipse cx="0" cy="52" rx="46" ry="10" fill="#2f1d0e" opacity=".5"/>
+    </g>
+    <g transform="translate(1494 826)">
+      <path d="M-40 44 q0 -58 40 -58 q40 0 40 58Z" fill="#5c3a1e" stroke="#2f1d0e" stroke-width="4"/>
+      <path d="M-40 12 h80 M-34 30 h68" stroke="#2f1d0e" stroke-width="4" opacity=".55"/>
+    </g>
+    <path d="M0 900 V812 Q60 792 116 822 Q148 842 140 900Z" fill="#2b1a0d" opacity=".75"/>
+    <path d="M1600 900 V820 Q1542 800 1490 828 Q1456 848 1464 900Z" fill="#2b1a0d" opacity=".72"/>
+    <g fill="none" stroke="#d9b98a" stroke-width="6" opacity=".45">
+      <path d="M40 852 Q100 836 150 862"/>
+      <path d="M1560 860 Q1502 844 1452 870"/>
+    </g>
+  </g>
+  <rect width="1600" height="900" fill="url(#ba-vignette)"/>
+</svg>

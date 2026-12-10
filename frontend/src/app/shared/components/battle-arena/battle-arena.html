@@ -1,0 +1,90 @@
+<section class="arena" aria-labelledby="arena-title">
+  <h2 id="arena-title" class="sr-only">Escenario de combate</h2>
+
+  <div class="stage">
+    <img class="stage__bg" [src]="stageSrc()" alt="" aria-hidden="true" />
+    <div class="stage__shade" aria-hidden="true"></div>
+    <div class="stage__ground" aria-hidden="true"></div>
+    <p class="stage__location">{{ stageLabel() }}</p>
+
+    <div
+      class="stage__combatant stage__combatant--rival"
+      [class.stage__combatant--attacking]="attackingSeat() === rivalView().seat"
+      [class.stage__combatant--hit]="hitSeat() === rivalView().seat"
+    >
+      <img [src]="rivalView().image" [alt]="'Combatiente: ' + rivalView().name" />
+      @for (item of rivalFloats(); track item.id) {
+        <span class="float float--{{ item.tone }}">{{ item.text }}</span>
+      }
+    </div>
+    <div
+      class="stage__combatant stage__combatant--own"
+      [class.stage__combatant--attacking]="attackingSeat() === ownView().seat"
+      [class.stage__combatant--hit]="hitSeat() === ownView().seat"
+    >
+      <img [src]="ownView().image" [alt]="'Combatiente: ' + ownView().name" />
+      @for (item of ownFloats(); track item.id) {
+        <span class="float float--{{ item.tone }}">{{ item.text }}</span>
+      }
+    </div>
+
+    <div class="stage__rival">
+      <app-fighter-panel
+        [view]="rivalView()"
+        [attacking]="attackingSeat() === rivalView().seat"
+        [hit]="hitSeat() === rivalView().seat"
+        [floats]="floats()"
+      />
+    </div>
+    <div class="stage__own">
+      <app-fighter-panel
+        [view]="ownView()"
+        [attacking]="attackingSeat() === ownView().seat"
+        [hit]="hitSeat() === ownView().seat"
+        [floats]="floats()"
+      />
+    </div>
+
+    @if (vfx(); as effect) {
+      <div
+        class="vfx vfx--{{ effect.tone }}"
+        [class.vfx--rival]="effect.seat === rivalView().seat"
+        [class.vfx--own]="effect.seat === ownView().seat"
+        aria-hidden="true"
+      >
+        <span class="vfx__burst"></span>
+        <span class="vfx__ring"></span>
+        <span class="vfx__label">{{ effect.label }}</span>
+      </div>
+    }
+
+    @for (banner of turnBanners(); track banner.key) {
+      <p class="stage__banner" role="status">{{ banner.text }}</p>
+    }
+
+    @if (thinking() && !outcome()) {
+      <p class="stage__thinking" role="status"><span aria-hidden="true"></span> La CPU está eligiendo su acción…</p>
+    }
+
+    @if (outcome(); as result) {
+      <div class="result" [class.result--loss]="result.tone === 'loss'" [class.result--draw]="result.tone === 'draw'">
+        <p class="result__kicker">{{ result.tone === 'win' ? 'Combate ganado' : result.tone === 'loss' ? 'Combate perdido' : 'Combate igualado' }}</p>
+        <h3 class="result__title">{{ result.title }}</h3>
+        @if (result.detail) {
+          <p class="result__detail">{{ result.detail }}</p>
+        }
+        <button type="button" class="game-button" (click)="finishRequested.emit()">Continuar</button>
+      </div>
+    }
+  </div>
+
+  <div class="controls">
+    <app-action-menu
+      [actions]="legalActions()"
+      [enabled]="myTurn()"
+      [busy]="busy()"
+      (chosen)="actionChosen.emit($event)"
+    />
+    <app-battle-log [lines]="lines()" />
+  </div>
+</section>

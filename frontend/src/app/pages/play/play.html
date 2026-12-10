@@ -1,0 +1,55 @@
+<main class="game-shell play-page game-backdrop page-bg--isla">
+  <header class="play-hero">
+    <a class="link-back" routerLink="/">← Menú</a>
+    <p class="game-kicker">Elige tu próximo combate</p>
+    <h1 class="game-title">Modos de <span class="game-title--gold">juego</span></h1>
+    <p class="page__lead">
+      Combate por turnos con el motor compartido. El modo individual no requiere cuenta; el online guarda tu
+      progreso en tu perfil.
+    </p>
+  </header>
+
+  <nav class="mode-list" aria-label="Modalidades de combate">
+    <a class="mode-card mode-card--cpu" routerLink="/play/local">
+      <span class="mode-card__tag">Individual</span>
+      <span class="mode-card__letter" aria-hidden="true">CPU</span>
+      <span class="mode-card__title">Jugar contra CPU</span>
+      <span class="mode-card__text">
+        Elige pirata, rival y dificultad. Tres niveles de IA que usan las mismas reglas que tú.
+      </span>
+      <span class="mode-card__art" aria-hidden="true">
+        <img src="assets/characters/monkey-d-luffy-battle.svg" alt="" />
+      </span>
+      <span class="mode-card__action">Preparar combate →</span>
+    </a>
+
+    <a class="mode-card mode-card--online" routerLink="/play/online">
+      <span class="mode-card__tag mode-card__tag--online">
+        {{ auth.isAuthenticated() ? 'Cuenta conectada' : 'Requiere sesión' }}
+      </span>
+      <span class="mode-card__letter" aria-hidden="true">ON</span>
+      <span class="mode-card__title">Jugar online</span>
+      <span class="mode-card__text">
+        Salas privadas con código o emparejamiento automático contra otro jugador. Recompensas guardadas en
+        PostgreSQL.
+      </span>
+      <span class="mode-card__art" aria-hidden="true">
+        <img src="assets/characters/roronoa-zoro-battle.svg" alt="" />
+      </span>
+      <span class="mode-card__action">{{ auth.isAuthenticated() ? 'Buscar partida →' : 'Iniciar sesión para jugar →' }}</span>
+    </a>
+
+    <a class="mode-card mode-card--wifi" routerLink="/play/wifi">
+      <span class="mode-card__tag">Red local</span>
+      <span class="mode-card__letter" aria-hidden="true">WIFI</span>
+      <span class="mode-card__title">Wi-Fi local</span>
+      <span class="mode-card__text">
+        Dos personas en la misma red con una sala por código. No necesita cuenta ni internet.
+      </span>
+      <span class="mode-card__art" aria-hidden="true">
+        <img src="assets/characters/nami-battle.svg" alt="" />
+      </span>
+      <span class="mode-card__action">Crear o unirse →</span>
+    </a>
+  </nav>
+</main>

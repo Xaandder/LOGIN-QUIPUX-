@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Fortaleza costera de piedra bajo un cielo de tormenta">
+  <defs>
+    <linearGradient id="mf-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050e1c"/>
+      <stop offset=".4" stop-color="#0f2c4c"/>
+      <stop offset=".66" stop-color="#2b5b7c"/>
+      <stop offset="1" stop-color="#8fb0c2"/>
+    </linearGradient>
+    <linearGradient id="mf-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#286082"/>
+      <stop offset=".5" stop-color="#123a58"/>
+      <stop offset="1" stop-color="#071c2e"/>
+    </linearGradient>
+    <linearGradient id="mf-stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe7ec"/>
+      <stop offset=".45" stop-color="#a9bac6"/>
+      <stop offset="1" stop-color="#5f7484"/>
+    </linearGradient>
+    <linearGradient id="mf-tower" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0f4f6"/>
+      <stop offset=".55" stop-color="#b6c5d0"/>
+      <stop offset="1" stop-color="#6b8090"/>
+    </linearGradient>
+    <linearGradient id="mf-plaza" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a5c69"/>
+      <stop offset=".45" stop-color="#2b3a46"/>
+      <stop offset="1" stop-color="#131d27"/>
+    </linearGradient>
+    <radialGradient id="mf-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#d9eefc" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#9ec9e4" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#9ec9e4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mf-vignette" cx=".5" cy=".52" r=".72">
+      <stop offset=".55" stop-color="#02080f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02080f" stop-opacity=".55"/>
+    </radialGradient>
+  </defs>
+
+  <!-- capa 0: cielo -->
+  <rect width="1600" height="900" fill="url(#mf-sky)"/>
+  <circle cx="820" cy="430" r="360" fill="url(#mf-glow)"/>
+
+  <!-- capa 1: nubes de tormenta en los bordes -->
+  <g fill="#071726" opacity=".72">
+    <path d="M-60 80 Q120 20 300 78 Q430 116 560 76 Q700 34 840 82 L840 -40 L-60 -40Z"/>
+    <path d="M1600 40 Q1430 4 1300 74 Q1160 128 1020 92 L1020 -40 L1600 -40Z"/>
+    <path d="M-40 250 Q90 196 210 238 Q310 274 400 236 Q470 208 520 228 L520 150 Q400 190 300 162 Q160 126 -40 196Z" opacity=".55"/>
+    <path d="M1640 230 Q1500 170 1360 232 Q1240 282 1140 250 L1140 180 Q1280 226 1390 190 Q1520 148 1640 200Z" opacity=".5"/>
+  </g>
+  <g fill="#8fb4ca" opacity=".18">
+    <path d="M470 320 Q620 280 770 316 Q900 348 1030 312 Q1110 290 1180 308 L1180 270 Q1050 300 930 276 Q780 246 620 284 Q540 302 470 292Z"/>
+    <path d="M180 360 Q260 332 340 354 Q410 372 470 356 L470 336 Q390 354 320 338 Q240 320 180 340Z"/>
+  </g>
+
+  <!-- capa 2: mar y bruma -->
+  <rect y="500" width="1600" height="400" fill="url(#mf-sea)"/>
+  <g stroke="#b8d9ec" stroke-width="3" fill="none" opacity=".18">
+    <path d="M520 548 q40 -12 80 0 t80 0 t80 0 t80 0"/>
+    <path d="M620 596 q50 -14 100 0 t100 0 t100 0"/>
+    <path d="M460 650 q60 -16 120 0 t120 0"/>
+    <path d="M980 682 q60 -16 120 0 t120 0"/>
+  </g>
+  <g stroke="#e6f5ff" stroke-width="4" fill="none" opacity=".3">
+    <path d="M300 700 q70 -18 140 0 t140 0"/>
+    <path d="M1020 724 q70 -18 140 0 t140 0"/>
+  </g>
+
+  <!-- capa 3: fortaleza lejana, contraste bajo para no competir -->
+  <g fill="#33566d" opacity=".5">
+    <path d="M620 500 L620 436 L660 436 L660 414 L700 414 L700 436 L740 436 L740 408 L800 408 L800 384 L840 384 L840 408 L900 408 L900 436 L940 436 L940 414 L980 414 L980 436 L1020 436 L1020 500Z"/>
+  </g>
+  <g fill="#24455b" opacity=".55">
+    <path d="M540 500 Q660 470 800 470 Q940 470 1060 500 L1060 512 L540 512Z"/>
+  </g>
+
+  <!-- capa 4: murallas medias izquierda y derecha -->
+  <g>
+    <path d="M-40 540 L-40 292 L112 292 L112 246 L206 246 L206 292 L336 292 L336 540Z" fill="url(#mf-stone)"/>
+    <path d="M-40 292 L336 292 L336 318 L-40 318Z" fill="#f2f6f8" opacity=".5"/>
+    <g fill="#68808f">
+      <rect x="-30" y="344" width="52" height="22"/>
+      <rect x="42" y="344" width="52" height="22"/>
+      <rect x="114" y="344" width="52" height="22"/>
+      <rect x="186" y="344" width="52" height="22"/>
+      <rect x="258" y="344" width="52" height="22"/>
+    </g>
+    <path d="M96 172 L96 246 L230 246 L230 172Z" fill="url(#mf-tower)"/>
+    <path d="M82 172 L163 132 L244 172Z" fill="#dbe6ec"/>
+    <path d="M96 172 L163 140 L230 172Z" fill="#8fa6b4"/>
+    <path d="M96 200 L230 200 M96 224 L230 224" stroke="#6f8797" stroke-width="3" opacity=".45"/>
+    <path d="M138 246 L138 176 L190 176 L190 246Z" fill="#263b4a" opacity=".55"/>
+    <path d="M250 300 L292 300 L292 420 L250 420Z" fill="#b3261e"/>
+    <path d="M250 420 L292 420 L271 436Z" fill="#7d1410"/>
+    <g fill="#f5b82e" opacity=".85">
+      <circle cx="271" cy="340" r="12"/>
+      <path d="M258 342 q13 -14 26 0 q-13 12 -26 0Z" fill="#0b1c33"/>
+    </g>
+    <rect x="-40" y="486" width="376" height="54" fill="#c9d6de" opacity=".75"/>
+  </g>
+
+  <g>
+    <path d="M1640 540 L1640 268 L1490 268 L1490 222 L1398 222 L1398 268 L1264 268 L1264 540Z" fill="url(#mf-stone)"/>
+    <path d="M1264 268 L1640 268 L1640 296 L1264 296Z" fill="#f2f6f8" opacity=".5"/>
+    <g fill="#68808f">
+      <rect x="1280" y="322" width="54" height="22"/>
+      <rect x="1354" y="322" width="54" height="22"/>
+      <rect x="1428" y="322" width="54" height="22"/>
+      <rect x="1502" y="322" width="54" height="22"/>
+      <rect x="1576" y="322" width="54" height="22"/>
+    </g>
+    <path d="M1336 146 Q1336 74 1420 74 Q1504 74 1504 146 L1504 268 L1336 268Z" fill="url(#mf-tower)"/>
+    <path d="M1322 146 Q1420 96 1518 146 Q1420 178 1322 146Z" fill="#dbe6ec"/>
+    <path d="M1420 60 L1420 96" stroke="#f5b82e" stroke-width="6"/>
+    <path d="M1420 60 l24 12 -24 12Z" fill="#b3261e"/>
+    <path d="M1372 268 L1372 190 Q1420 166 1468 190 L1468 268Z" fill="#263b4a" opacity=".55"/>
+    <path d="M1546 292 L1588 292 L1588 416 L1546 416Z" fill="#b3261e"/>
+    <path d="M1546 416 L1588 416 L1567 432Z" fill="#7d1410"/>
+    <g fill="#f5b82e" opacity=".85">
+      <circle cx="1567" cy="336" r="12"/>
+      <path d="M1554 338 q13 -14 26 0 q-13 12 -26 0Z" fill="#0b1c33"/>
+    </g>
+    <rect x="1264" y="486" width="376" height="54" fill="#c9d6de" opacity=".75"/>
+  </g>
+
+  <!-- capa 5: patíbulo lejano, descentrado -->
+  <g fill="#213d50" opacity=".6">
+    <path d="M382 438 L640 438 L640 456 L382 456Z"/>
+    <rect x="402" y="456" width="16" height="90"/>
+    <rect x="604" y="456" width="16" height="90"/>
+    <rect x="382" y="404" width="12" height="34"/>
+    <rect x="628" y="404" width="12" height="34"/>
+    <path d="M388 404 L634 404 L634 416 L388 416Z"/>
+    <path d="M478 416 h32 v70 h-32Z" opacity=".8"/>
+  </g>
+
+  <!-- capa 6: plaza de piedra -->
+  <path d="M0 690 Q240 646 520 676 T1040 668 T1600 682 V900 H0Z" fill="url(#mf-plaza)"/>
+  <g stroke="#9fb3c0" stroke-width="2" opacity=".14" fill="none">
+    <path d="M800 700 L-100 900 M800 700 L300 900 M800 700 L620 900 M800 700 L980 900 M800 700 L1300 900 M800 700 L1700 900"/>
+    <path d="M0 742 Q400 700 800 724 T1600 736"/>
+    <path d="M0 812 Q400 774 800 796 T1600 808"/>
+    <path d="M0 872 Q400 840 800 858 T1600 870"/>
+  </g>
+
+  <!-- capa 7: primer plano y viñeta -->
+  <g fill="#0b1822" opacity=".85">
+    <path d="M0 900 V812 Q56 800 96 826 Q140 854 128 900Z"/>
+    <path d="M1600 900 V818 Q1544 806 1504 832 Q1460 860 1474 900Z"/>
+  </g>
+  <g fill="none" stroke="#c9a227" stroke-width="6" opacity=".5">
+    <path d="M20 838 Q80 826 132 856"/>
+    <path d="M1580 842 Q1520 830 1468 860"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#mf-vignette)"/>
+</svg>

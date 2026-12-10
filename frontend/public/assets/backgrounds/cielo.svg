@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Islas del cielo entre nubes">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123c63"/><stop offset=".45" stop-color="#4a8cba"/>
+      <stop offset=".75" stop-color="#9fd3e8"/><stop offset="1" stop-color="#e8f4f8"/>
+    </linearGradient>
+    <linearGradient id="island" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fb069"/><stop offset=".35" stop-color="#4f7d4a"/>
+      <stop offset="1" stop-color="#2f4a3a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="420" cy="220" r="260" fill="url(#glow)" opacity=".55"/>
+  <g fill="#fdfefe" opacity=".85">
+    <ellipse cx="300" cy="560" rx="240" ry="66"/><ellipse cx="470" cy="530" rx="160" ry="52"/>
+    <ellipse cx="1280" cy="620" rx="260" ry="70"/><ellipse cx="1120" cy="590" rx="150" ry="48"/>
+    <ellipse cx="820" cy="700" rx="300" ry="70"/>
+  </g>
+  <g opacity=".9">
+    <g transform="translate(250 390)">
+      <path d="M0 80 Q120 20 260 70 Q340 100 300 150 L-20 150 Q-80 110 0 80Z" fill="url(#island)"/>
+      <path d="M0 150 L-30 300 L60 240 L120 340 L170 230 L240 320 L300 150Z" fill="#3d5c46"/>
+      <g fill="#9ccc65">
+        <path d="M80 90 q-10 -80 40 -120 q10 70 30 116Z"/>
+        <path d="M210 96 q30 -70 90 -80 q-40 50 -46 92Z"/>
+      </g>
+      <g fill="#e8f4f8" opacity=".8">
+        <ellipse cx="120" cy="60" rx="80" ry="20"/><ellipse cx="230" cy="80" rx="60" ry="16"/>
+      </g>
+    </g>
+    <g transform="translate(1100 180) scale(.8)">
+      <path d="M0 80 Q120 20 260 70 Q340 100 300 150 L-20 150 Q-80 110 0 80Z" fill="url(#island)"/>
+      <path d="M0 150 L-30 290 L60 230 L120 330 L170 220 L240 310 L300 150Z" fill="#3d5c46"/>
+      <path d="M120 90 q20 -90 80 -120 q-10 70 0 120Z" fill="#9ccc65"/>
+    </g>
+  </g>
+  <g stroke="#ffe082" stroke-width="5" fill="none" opacity=".55">
+    <path d="M140 120 L190 230 L150 218 L210 340"/>
+    <path d="M1420 300 L1360 410 L1400 396 L1340 520"/>
+  </g>
+  <g fill="#ffffff" opacity=".4">
+    <ellipse cx="700" cy="230" rx="120" ry="28"/><ellipse cx="1040" cy="150" rx="90" ry="22"/>
+    <ellipse cx="600" cy="120" rx="70" ry="18"/>
+  </g>
+  <rect width="1600" height="900" fill="none" stroke="#f5b82e" stroke-width="14" opacity=".35"/>
+</svg>

@@ -1,0 +1,21 @@
+<main class="page page--narrow game-backdrop page-bg--marineford">
+  <header class="page__header">
+    <a class="link-back" routerLink="/">← Menú</a>
+    <h1 class="page__title">Iniciar sesión</h1>
+  </header>
+
+  <section class="panel" aria-labelledby="callback-title" [attr.aria-busy]="state() === 'loading'">
+    <h2 id="callback-title" class="panel__title">Cuenta de Google</h2>
+
+    @if (state() === 'loading') {
+      <p class="alert" role="status">
+        Validando tu sesión de Google con el servidor. No cierres esta pestaña.
+      </p>
+    } @else {
+      <p class="alert alert--error" role="alert">
+        No se pudo completar el inicio de sesión. Vuelve a intentarlo desde la pantalla de acceso.
+      </p>
+      <a class="btn btn--block btn--ghost" routerLink="/login">Volver a iniciar sesión</a>
+    }
+  </section>
+</main>

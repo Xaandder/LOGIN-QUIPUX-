@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One Piece: Battle Arena · previsualización de assets</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050d1b;
+        --panel: #0b1c33;
+        --line: #2e4467;
+        --gold: #f5b82e;
+        --gold-soft: #ffd97a;
+        --text: #eef3fb;
+        --muted: #a9b6cb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: clamp(1rem, 3vw, 2rem);
+        color: var(--text);
+        background: radial-gradient(circle at 20% 0%, #123152, transparent 34rem), var(--bg);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+      }
+
+      h1,
+      h2 {
+        margin: 0;
+        font-family: 'Trebuchet MS', 'Segoe UI Black', 'Arial Black', system-ui, sans-serif;
+        letter-spacing: 0.02em;
+      }
+
+      h1 {
+        color: var(--gold);
+        font-size: clamp(1.4rem, 4vw, 2rem);
+      }
+
+      h2 {
+        margin-top: 2rem;
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid var(--gold);
+        color: var(--gold-soft);
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      p.note {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .grid {
+        display: grid;
+        gap: 0.9rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        margin-top: 0.9rem;
+      }
+
+      figure {
+        margin: 0;
+        border: 2px solid var(--gold);
+        border-radius: 10px;
+        background: var(--panel);
+        box-shadow: 4px 4px 0 #040a14;
+        overflow: hidden;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: #071020;
+      }
+
+      figure.portrait img {
+        aspect-ratio: 4 / 5;
+        object-fit: contain;
+      }
+
+      figure.battle img {
+        aspect-ratio: 9 / 16;
+        max-height: 360px;
+        object-fit: contain;
+      }
+
+      figcaption {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.25rem 0.6rem;
+        padding: 0.45rem 0.6rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.78rem;
+      }
+
+      figcaption strong {
+        color: var(--gold-soft);
+      }
+
+      figcaption span {
+        color: var(--muted);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.05rem 0.4rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .badge--new {
+        border-color: rgba(111, 224, 161, 0.6);
+        color: #6fe0a1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>One Piece: Battle Arena · assets locales</h1>
+      <p class="note">
+        Previsualización de recursos de <code>public/assets</code>. No se usan fuentes, imágenes ni URLs externas.
+      </p>
+    </header>
+
+    <h2>Escenarios de combate (1600 × 900)</h2>
+    <div class="grid">
+      <figure>
+        <img src="backgrounds/marineford.svg" alt="Marineford: fortaleza costera bajo un cielo de tormenta" />
+        <figcaption>
+          <strong>marineford.svg</strong>
+          <span>Marineford <span class="badge badge--new">nuevo</span></span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="backgrounds/dressrosa.svg" alt="Dressrosa: coliseo de piedra dorada con arena al sol" />
+        <figcaption>
+          <strong>dressrosa.svg</strong>
+          <span>Dressrosa <span class="badge badge--new">nuevo</span></span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="backgrounds/wano.svg" alt="Wano: cerezos, faroles y montaña al atardecer" />
+        <figcaption>
+          <strong>wano.svg</strong>
+          <span>Wano <span class="badge badge--new">nuevo</span></span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="backgrounds/gyojin.svg" alt="Isla Gyojin: arrecife de coral, burbujas y luz azul" />
+        <figcaption>
+          <strong>gyojin.svg</strong>
+          <span>Isla Gyojin <span class="badge badge--new">nuevo</span></span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="backgrounds/baratie.svg" alt="Baratie: cubierta de madera de un restaurante barco" />
+        <figcaption>
+          <strong>baratie.svg</strong>
+          <span>Baratie <span class="badge badge--new">nuevo</span></span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="backgrounds/isla.svg" alt="Isla tropical al atardecer" />
+        <figcaption>
+          <strong>isla.svg</strong>
+          <span>Isla tropical · provisional</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="backgrounds/arena.svg" alt="Arena en el desierto" />
+        <figcaption>
+          <strong>arena.svg</strong>
+          <span>Desierto · provisional</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="backgrounds/cielo.svg" alt="Islas del cielo entre nubes" />
+        <figcaption>
+          <strong>cielo.svg</strong>
+          <span>Cielo nublado · provisional</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h2>Retratos de personajes (480 × 600)</h2>
+    <div class="grid">
+      <figure class="portrait">
+        <img src="characters/monkey-d-luffy.svg" alt="Retrato de Monkey D. Luffy" />
+        <figcaption><strong>monkey-d-luffy.svg</strong><span>Luffy</span></figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="characters/roronoa-zoro.svg" alt="Retrato de Roronoa Zoro" />
+        <figcaption><strong>roronoa-zoro.svg</strong><span>Zoro</span></figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="characters/sanji.svg" alt="Retrato de Sanji" />
+        <figcaption><strong>sanji.svg</strong><span>Sanji</span></figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="characters/nami.svg" alt="Retrato de Nami" />
+        <figcaption><strong>nami.svg</strong><span>Nami</span></figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="characters/trafalgar-law.svg" alt="Retrato de Trafalgar Law" />
+        <figcaption><strong>trafalgar-law.svg</strong><span>Law</span></figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="characters/portgas-d-ace.svg" alt="Retrato de Portgas D. Ace" />
+        <figcaption><strong>portgas-d-ace.svg</strong><span>Ace</span></figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="characters/crocodile.svg" alt="Retrato de Crocodile" />
+        <figcaption><strong>crocodile.svg</strong><span>Crocodile</span></figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="characters/enel.svg" alt="Retrato de Enel" />
+        <figcaption><strong>enel.svg</strong><span>Enel</span></figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="characters/donquixote-doflamingo.svg" alt="Retrato de Donquixote Doflamingo" />
+        <figcaption><strong>donquixote-doflamingo.svg</strong><span>Doflamingo</span></figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="characters/charlotte-katakuri.svg" alt="Retrato de Charlotte Katakuri" />
+        <figcaption><strong>charlotte-katakuri.svg</strong><span>Katakuri</span></figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="characters/shanks.svg" alt="Retrato de Shanks" />
+        <figcaption><strong>shanks.svg</strong><span>Shanks</span></figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="characters/kaido.svg" alt="Retrato de Kaido" />
+        <figcaption><strong>kaido.svg</strong><span>Kaido</span></figcaption>
+      </figure>
+    </div>
+    <h2>Sprites de combate (360 × 640 · provisionales)</h2>
+    <p class="note">
+      Cuerpo completo para la arena. Pendientes de integración en los componentes de combate; no sustituyen a los
+      retratos de selección.
+    </p>
+    <div class="grid">
+      <figure class="battle">
+        <img src="characters/monkey-d-luffy-battle.svg" alt="Sprite de combate de Monkey D. Luffy" />
+        <figcaption><strong>monkey-d-luffy-battle.svg</strong><span>Luffy</span></figcaption>
+      </figure>
+      <figure class="battle">
+        <img src="characters/roronoa-zoro-battle.svg" alt="Sprite de combate de Roronoa Zoro" />
+        <figcaption><strong>roronoa-zoro-battle.svg</strong><span>Zoro</span></figcaption>
+      </figure>
+      <figure class="battle">
+        <img src="characters/sanji-battle.svg" alt="Sprite de combate de Sanji" />
+        <figcaption><strong>sanji-battle.svg</strong><span>Sanji</span></figcaption>
+      </figure>
+      <figure class="battle">
+        <img src="characters/nami-battle.svg" alt="Sprite de combate de Nami" />
+        <figcaption><strong>nami-battle.svg</strong><span>Nami</span></figcaption>
+      </figure>
+      <figure class="battle">
+        <img src="characters/trafalgar-law-battle.svg" alt="Sprite de combate de Trafalgar Law" />
+        <figcaption><strong>trafalgar-law-battle.svg</strong><span>Law</span></figcaption>
+      </figure>
+      <figure class="battle">
+        <img src="characters/portgas-d-ace-battle.svg" alt="Sprite de combate de Portgas D. Ace" />
+        <figcaption><strong>portgas-d-ace-battle.svg</strong><span>Ace</span></figcaption>
+      </figure>
+      <figure class="battle">
+        <img src="characters/crocodile-battle.svg" alt="Sprite de combate de Crocodile" />
+        <figcaption><strong>crocodile-battle.svg</strong><span>Crocodile</span></figcaption>
+      </figure>
+      <figure class="battle">
+        <img src="characters/enel-battle.svg" alt="Sprite de combate de Enel" />
+        <figcaption><strong>enel-battle.svg</strong><span>Enel</span></figcaption>
+      </figure>
+      <figure class="battle">
+        <img src="characters/donquixote-doflamingo-battle.svg" alt="Sprite de combate de Donquixote Doflamingo" />
+        <figcaption><strong>donquixote-doflamingo-battle.svg</strong><span>Doflamingo</span></figcaption>
+      </figure>
+      <figure class="battle">
+        <img src="characters/charlotte-katakuri-battle.svg" alt="Sprite de combate de Charlotte Katakuri" />
+        <figcaption><strong>charlotte-katakuri-battle.svg</strong><span>Katakuri</span></figcaption>
+      </figure>
+      <figure class="battle">
+        <img src="characters/shanks-battle.svg" alt="Sprite de combate de Shanks" />
+        <figcaption><strong>shanks-battle.svg</strong><span>Shanks</span></figcaption>
+      </figure>
+      <figure class="battle">
+        <img src="characters/kaido-battle.svg" alt="Sprite de combate de Kaido" />
+        <figcaption><strong>kaido-battle.svg</strong><span>Kaido</span></figcaption>
+      </figure>
+    </div>
+  </body>
+</html>

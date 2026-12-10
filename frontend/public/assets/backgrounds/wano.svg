@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Tierra de Wano al atardecer con cerezos, faroles y montaña">
+  <defs>
+    <linearGradient id="wa-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#140f2a"/>
+      <stop offset=".3" stop-color="#3d1938"/>
+      <stop offset=".55" stop-color="#8a3346"/>
+      <stop offset=".75" stop-color="#d96b52"/>
+      <stop offset="1" stop-color="#f0b177"/>
+    </linearGradient>
+    <linearGradient id="wa-mountain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b3050"/>
+      <stop offset=".55" stop-color="#33213d"/>
+      <stop offset="1" stop-color="#23172e"/>
+    </linearGradient>
+    <linearGradient id="wa-ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1a34"/>
+      <stop offset="1" stop-color="#1a1226"/>
+    </linearGradient>
+    <linearGradient id="wa-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2531"/>
+      <stop offset=".5" stop-color="#261923"/>
+      <stop offset="1" stop-color="#120d16"/>
+    </linearGradient>
+    <linearGradient id="wa-castle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d2b35"/>
+      <stop offset="1" stop-color="#2a1722"/>
+    </linearGradient>
+    <radialGradient id="wa-moon" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4e2" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#ffd9c4" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ffc9b0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wa-lantern" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ff9e4a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wa-vignette" cx=".5" cy=".5" r=".72">
+      <stop offset=".5" stop-color="#0c0710" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0c0710" stop-opacity=".6"/>
+    </radialGradient>
+
+    <g id="wa-blossom">
+      <circle cx="0" cy="0" r="26" fill="#ef9bb0"/>
+      <circle cx="24" cy="12" r="21" fill="#e8849f"/>
+      <circle cx="-22" cy="14" r="20" fill="#f6b7c5"/>
+      <circle cx="8" cy="-20" r="18" fill="#f9cdd7"/>
+      <circle cx="-10" cy="-6" r="16" fill="#ffe0e6" opacity=".7"/>
+    </g>
+  </defs>
+
+  <!-- capa 0: cielo -->
+  <rect width="1600" height="900" fill="url(#wa-sky)"/>
+  <circle cx="1190" cy="188" r="190" fill="url(#wa-moon)"/>
+  <circle cx="1190" cy="188" r="82" fill="#ffe9d8" opacity=".85"/>
+  <g fill="#2a1630" opacity=".55">
+    <path d="M-40 220 Q140 178 320 214 Q470 244 620 216 L620 186 Q460 218 320 188 Q150 154 -40 192Z"/>
+  </g>
+  <g fill="#ffcfae" opacity=".22">
+    <ellipse cx="380" cy="300" rx="200" ry="20"/>
+    <ellipse cx="820" cy="250" rx="150" ry="16"/>
+    <ellipse cx="1320" cy="320" rx="180" ry="18"/>
+  </g>
+
+  <!-- capa 1: montaña y cordillera -->
+  <path d="M60 660 L360 300 Q420 236 480 300 L790 660Z" fill="url(#wa-mountain)" opacity=".78"/>
+  <path d="M360 300 Q420 236 480 300 L520 356 Q420 318 320 356Z" fill="#f2c7c4" opacity=".28"/>
+  <path d="M700 660 L980 420 Q1040 366 1100 420 L1400 660Z" fill="url(#wa-ridge)" opacity=".62"/>
+  <path d="M-40 660 L140 520 L320 660Z" fill="url(#wa-ridge)" opacity=".5"/>
+  <path d="M1140 660 L1330 500 L1600 660Z" fill="url(#wa-ridge)" opacity=".45"/>
+
+  <!-- capa 2: castillo y torii lejanos -->
+  <g>
+    <path d="M-40 660 L-40 386 L64 386 L64 346 L152 346 L152 386 L238 386 L238 660Z" fill="url(#wa-castle)"/>
+    <g stroke="#1b0f16" stroke-width="4" stroke-linejoin="round">
+      <path d="M-40 400 L190 318 L420 400 L190 440Z" fill="#4a1b25"/>
+      <path d="M20 318 L190 252 L360 318 L190 352Z" fill="#5a222e"/>
+      <path d="M90 252 L190 204 L290 252 L190 276Z" fill="#6a2a35"/>
+    </g>
+    <g stroke="#f5b82e" stroke-width="3" opacity=".24" fill="none">
+      <path d="M-40 400 L190 318 L420 400"/>
+      <path d="M20 318 L190 252 L360 318"/>
+      <path d="M90 252 L190 204 L290 252"/>
+    </g>
+    <path d="M186 204 V170" stroke="#f5b82e" stroke-width="5"/>
+    <path d="M186 170 l22 10 -22 10Z" fill="#b8403a"/>
+    <path d="M-40 660 L238 660 L238 682 L-40 682Z" fill="#1d111a"/>
+    <g fill="#ffcf87" opacity=".65">
+      <rect x="30" y="430" width="26" height="34" rx="3"/>
+      <rect x="96" y="430" width="26" height="34" rx="3"/>
+      <rect x="164" y="430" width="26" height="34" rx="3"/>
+      <rect x="30" y="500" width="26" height="34" rx="3"/>
+      <rect x="164" y="500" width="26" height="34" rx="3"/>
+    </g>
+    <g fill="#b8403a">
+      <path d="M-24 660 V574 h168 v-34 h34 v34 h64 v86Z"/>
+      <path d="M-40 574 h300 v22 h-300Z"/>
+      <path d="M-18 542 h254 v18 h-254Z"/>
+    </g>
+    <path d="M-24 660 h228 v20 h-228Z" fill="#2a1118"/>
+  </g>
+
+  <!-- capa 3: cerezos laterales -->
+  <g>
+    <path d="M-40 720 Q40 590 132 534 Q188 500 214 430 Q232 480 206 532 Q284 512 340 548 Q262 558 214 606 Q188 650 182 720Z" fill="#2a1624"/>
+    <path d="M96 540 Q40 470 20 380 M132 534 Q150 438 210 380 M206 532 Q270 474 336 458" stroke="#33202c" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <use href="#wa-blossom" transform="translate(34 356) scale(1.3)"/>
+    <use href="#wa-blossom" transform="translate(142 398) scale(1.1)"/>
+    <use href="#wa-blossom" transform="translate(238 374) scale(1.45)"/>
+    <use href="#wa-blossom" transform="translate(330 434) scale(1.1)"/>
+    <use href="#wa-blossom" transform="translate(78 450) scale(.9)"/>
+  </g>
+  <g>
+    <path d="M1640 720 Q1560 588 1470 530 Q1414 496 1390 424 Q1372 476 1398 530 Q1320 508 1264 546 Q1342 558 1390 606 Q1416 650 1422 720Z" fill="#2a1624"/>
+    <path d="M1504 536 Q1560 466 1580 376 M1470 530 Q1450 434 1390 376 M1398 530 Q1334 472 1268 456" stroke="#33202c" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <use href="#wa-blossom" transform="translate(1566 352) scale(1.3)"/>
+    <use href="#wa-blossom" transform="translate(1458 394) scale(1.1)"/>
+    <use href="#wa-blossom" transform="translate(1362 370) scale(1.45)"/>
+    <use href="#wa-blossom" transform="translate(1270 430) scale(1.1)"/>
+    <use href="#wa-blossom" transform="translate(1522 446) scale(.9)"/>
+  </g>
+
+  <!-- capa 4: faroles colgantes en los bordes -->
+  <g stroke="#1b111b" stroke-width="4" fill="none" opacity=".8">
+    <path d="M0 92 Q110 132 236 96"/>
+    <path d="M1600 96 Q1480 138 1354 100"/>
+  </g>
+  <g>
+    <ellipse cx="70" cy="150" rx="42" ry="42" fill="url(#wa-lantern)"/>
+    <rect x="56" y="128" width="28" height="42" rx="10" fill="#e37a44" stroke="#7d2f2a" stroke-width="3"/>
+    <rect x="50" y="124" width="40" height="8" rx="4" fill="#2a1118"/>
+    <rect x="50" y="168" width="40" height="8" rx="4" fill="#2a1118"/>
+    <ellipse cx="166" cy="140" rx="36" ry="36" fill="url(#wa-lantern)"/>
+    <rect x="154" y="120" width="24" height="38" rx="9" fill="#e37a44" stroke="#7d2f2a" stroke-width="3"/>
+    <rect x="148" y="116" width="36" height="7" rx="3" fill="#2a1118"/>
+    <rect x="148" y="156" width="36" height="7" rx="3" fill="#2a1118"/>
+    <ellipse cx="1530" cy="152" rx="42" ry="42" fill="url(#wa-lantern)"/>
+    <rect x="1516" y="130" width="28" height="42" rx="10" fill="#e37a44" stroke="#7d2f2a" stroke-width="3"/>
+    <rect x="1510" y="126" width="40" height="8" rx="4" fill="#2a1118"/>
+    <rect x="1510" y="170" width="40" height="8" rx="4" fill="#2a1118"/>
+    <ellipse cx="1434" cy="142" rx="36" ry="36" fill="url(#wa-lantern)"/>
+    <rect x="1422" y="122" width="24" height="38" rx="9" fill="#e37a44" stroke="#7d2f2a" stroke-width="3"/>
+    <rect x="1416" y="118" width="36" height="7" rx="3" fill="#2a1118"/>
+    <rect x="1416" y="158" width="36" height="7" rx="3" fill="#2a1118"/>
+  </g>
+
+  <!-- capa 5: suelo de tierra y piedra -->
+  <path d="M0 690 Q260 652 520 678 T1040 674 T1600 692 V900 H0Z" fill="url(#wa-ground)"/>
+  <path d="M0 690 Q260 652 520 678 T1040 674 T1600 692 L1600 712 Q1040 696 520 698 T0 714Z" fill="#5e3a44" opacity=".55"/>
+  <g stroke="#8a6070" stroke-width="3" opacity=".2" fill="none">
+    <path d="M800 700 L110 900 M800 700 L340 900 M800 700 L620 900 M800 700 L980 900 M800 700 L1260 900 M800 700 L1490 900"/>
+    <path d="M0 780 Q400 746 800 764 T1600 776"/>
+    <path d="M0 844 Q400 812 800 828 T1600 840"/>
+  </g>
+  <g fill="#f0a7b8" opacity=".45">
+    <ellipse cx="180" cy="760" rx="9" ry="4" transform="rotate(-26 180 760)"/>
+    <ellipse cx="300" cy="826" rx="8" ry="4" transform="rotate(18 300 826)"/>
+    <ellipse cx="182" cy="862" rx="7" ry="3" transform="rotate(8 182 862)"/>
+    <ellipse cx="1290" cy="764" rx="8" ry="4" transform="rotate(24 1290 764)"/>
+    <ellipse cx="1410" cy="820" rx="9" ry="4" transform="rotate(-12 1410 820)"/>
+    <ellipse cx="1500" cy="778" rx="7" ry="3" transform="rotate(-30 1500 778)"/>
+  </g>
+  <g fill="none" stroke="#24141f" stroke-width="8" opacity=".8">
+    <path d="M0 872 Q80 854 150 882"/>
+    <path d="M1600 878 Q1520 860 1450 888"/>
+  </g>
+
+  <!-- capa 6: primer plano de ramas y viñeta -->
+  <g opacity=".9">
+    <path d="M0 40 Q92 84 176 150 Q120 160 60 132 Q40 100 0 92Z" fill="#2a1624"/>
+    <use href="#wa-blossom" transform="translate(96 130) scale(.85)"/>
+    <use href="#wa-blossom" transform="translate(176 160) scale(.7)"/>
+    <path d="M1600 44 Q1508 88 1424 154 Q1480 164 1540 136 Q1560 104 1600 96Z" fill="#2a1624"/>
+    <use href="#wa-blossom" transform="translate(1504 134) scale(.85)"/>
+    <use href="#wa-blossom" transform="translate(1424 164) scale(.7)"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#wa-vignette)"/>
+</svg>

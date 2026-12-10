@@ -1,0 +1,23 @@
+{
+  "name": "one-piece-battle-arena",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [],
+  "scripts": {
+    "build:shared": "npm --prefix shared run build",
+    "build:backend": "npm run build:shared && npm --prefix backend run build",
+    "build:frontend": "npm run build:shared && npm --prefix frontend run build",
+    "build": "npm run build:shared && npm run build:backend && npm run build:frontend",
+    "dev:backend": "npm run build:shared && npm --prefix backend run dev",
+    "dev:backend:local": "npm run build:shared && npm --prefix backend run dev:local",
+    "dev:frontend": "npm --prefix frontend start",
+    "dev:frontend:lan": "npm --prefix frontend run start:lan",
+    "start:backend": "npm --prefix backend start",
+    "test:shared": "npm --prefix shared test",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test -- --watch=false",
+    "test": "npm run test:shared && npm run test:backend && npm run test:frontend",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "db:seed": "npm --prefix backend run db:seed"
+  }
+}

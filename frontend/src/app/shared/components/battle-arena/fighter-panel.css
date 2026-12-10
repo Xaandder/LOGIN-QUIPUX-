@@ -1,0 +1,200 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.fighter {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.55rem 0.65rem 0.6rem;
+  overflow: hidden;
+  border: 2px solid var(--fighter-primary, #f5b82e);
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--fighter-primary, #f5b82e) 22%, transparent), transparent 40%),
+    linear-gradient(160deg, rgba(9, 21, 39, 0.96), rgba(4, 10, 20, 0.95));
+  box-shadow:
+    4px 4px 0 var(--ink),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(2px);
+}
+
+.fighter::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: var(--fighter-primary, #f5b82e);
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+  opacity: 0.8;
+}
+
+.fighter--active {
+  box-shadow:
+    0 0 0 3px var(--fighter-primary, #f5b82e),
+    4px 4px 0 var(--ink),
+    0 0 24px color-mix(in srgb, var(--fighter-primary, #f5b82e) 45%, transparent);
+}
+
+.fighter__info {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.fighter__player {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fighter__turn {
+  color: var(--gold);
+  animation: turn-pulse 1.1s ease-in-out infinite;
+}
+
+.fighter__name {
+  overflow-wrap: anywhere;
+  color: #ffffff;
+  font-size: clamp(0.92rem, 2.5vw, 1.2rem);
+  line-height: 1.1;
+  text-shadow: 0 2px 0 var(--ink);
+}
+
+.meter {
+  position: relative;
+  height: 0.72rem;
+  overflow: hidden;
+  border: 1px solid rgba(4, 10, 20, 0.9);
+  border-radius: 999px;
+  background: #050b16;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.meter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 16px, rgba(0, 0, 0, 0.32) 16px 17px);
+  pointer-events: none;
+}
+
+.meter__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  transition: width 0.6s ease, background 0.3s ease;
+}
+
+.meter--high .meter__fill--hp {
+  background: linear-gradient(90deg, #2f9e63, var(--hp-high));
+}
+
+.meter--mid .meter__fill--hp {
+  background: linear-gradient(90deg, #c79a17, var(--hp-mid));
+}
+
+.meter--low .meter__fill--hp {
+  background: linear-gradient(90deg, #a52323, var(--hp-low));
+}
+
+.meter__fill--energy {
+  background: linear-gradient(90deg, #1e6fa8, var(--energy));
+  transition-duration: 0.4s;
+}
+
+.fighter__stat {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fighter__statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fighter__statuses .tag {
+  min-height: 1.35rem;
+  font-size: 0.64rem;
+}
+
+.fighter--attacking {
+  animation: hud-attack 0.36s ease-out;
+}
+
+.fighter--hit {
+  animation: hud-hit 0.4s ease-in-out;
+}
+
+@keyframes turn-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes hud-attack {
+  40% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes hud-hit {
+  20% {
+    transform: translateX(5px);
+  }
+  40% {
+    transform: translateX(-5px);
+  }
+  60% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-3px);
+  }
+}
+
+@media (max-width: 520px) {
+  .fighter {
+    padding: 0.4rem 0.5rem 0.45rem;
+  }
+
+  .fighter__stat {
+    font-size: 0.64rem;
+  }
+
+  .fighter__statuses .tag {
+    font-size: 0.58rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fighter--attacking,
+  .fighter--hit,
+  .fighter__turn {
+    animation: none;
+  }
+
+  .meter__fill {
+    transition: none;
+  }
+}

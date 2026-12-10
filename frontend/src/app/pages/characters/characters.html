@@ -1,0 +1,47 @@
+<main class="game-shell characters-page game-backdrop page-bg--dressrosa">
+  <header class="characters-hero">
+    <a class="link-back" routerLink="/">← Menú</a>
+    <p class="game-kicker">Roster · Frutas y Haki</p>
+    <h1 class="game-title">Selección de <span class="game-title--gold">personajes</span></h1>
+    <p class="page__lead">
+      {{ unlockedIds().length }} de {{ characters.length }} desbloqueados · {{ wins() }}
+      {{ wins() === 1 ? 'victoria' : 'victorias' }} · {{ sourceText() }}
+    </p>
+    <div class="characters-hero__chips">
+      <span class="game-chip game-chip--ok">{{ unlockedIds().length }} disponibles</span>
+      <span class="game-chip">{{ characters.length - unlockedIds().length }} bloqueados</span>
+      <span class="game-chip game-chip--warn">Las victorias desbloquean nuevos piratas</span>
+    </div>
+    @if (auth.server() === 'loading') {
+      <p class="hint" role="status">Cargando progreso…</p>
+    }
+  </header>
+
+  <div class="characters">
+    <section class="game-panel catalog" aria-labelledby="catalog-title">
+      <div class="catalog__head">
+        <h2 id="catalog-title" class="game-panel__title">Catálogo</h2>
+        <span class="hint">Pulsa un retrato para ver su ficha completa.</span>
+      </div>
+      <div class="card-grid">
+        @for (character of characters; track character.id) {
+          <app-character-card
+            [character]="character"
+            [locked]="!isUnlocked(character.id)"
+            [requiredWins]="requiredWins(character.id)"
+            [selected]="character.id === selectedId()"
+            (chosen)="select($event)"
+          />
+        }
+      </div>
+    </section>
+
+    @if (selected(); as character) {
+      <app-character-detail
+        [character]="character"
+        [unlocked]="isUnlocked(character.id)"
+        [requiredWins]="requiredWins(character.id)"
+      />
+    }
+  </div>
+</main>

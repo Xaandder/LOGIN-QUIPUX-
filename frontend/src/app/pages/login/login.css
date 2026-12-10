@@ -1,0 +1,68 @@
+:host {
+  display: block;
+}
+
+.login-head {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 0.4rem;
+}
+
+.login-head::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.login-card {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.login-card__mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff, #d8e6f5);
+  color: #1a73e8;
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.login-card__body {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.login-card > .alert,
+.login-card > .game-button,
+.login-card > .hint,
+.login-card > p:not(.hint) {
+  grid-column: 1 / -1;
+}
+
+.login-google {
+  background: linear-gradient(180deg, #ffffff, #dbe8f8);
+  color: #10233c;
+}
+
+.login-help {
+  gap: 0.55rem;
+}
+
+@media (max-width: 420px) {
+  .login-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

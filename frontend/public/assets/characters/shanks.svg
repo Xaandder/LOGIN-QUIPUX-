@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-label="Retrato estilizado del personaje">
+  <defs>
+    <linearGradient id="bg-shanks" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#c62828"/>
+      <stop offset="0.55" stop-color="#12233c"/>
+      <stop offset="1" stop-color="#060d1a"/>
+    </linearGradient>
+    <radialGradient id="halo-shanks" cx="0.5" cy="0.36" r="0.55">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.65" stop-color="#fafafa" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#fafafa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloth-shanks" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1b1b"/>
+      <stop offset="1" stop-color="#060d1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="600" rx="28" fill="url(#bg-shanks)"/>
+  <circle cx="240" cy="238" r="196" fill="url(#halo-shanks)"/>
+  <g stroke="#fafafa" stroke-width="3" opacity=".16">
+      <path d="M-20 430 L500 100"/><path d="M-20 480 L500 150"/><path d="M40 600 L480 260"/>
+    </g>
+  <circle cx="240" cy="242" r="190" fill="none" stroke="#fafafa" stroke-opacity=".22" stroke-width="3"/>
+  <circle cx="240" cy="242" r="172" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1.5"/>
+  <path d="M110 600 Q130 520 180 490 Q150 450 200 430 Q180 390 230 400 Q280 370 300 420 Q360 440 350 500 Q400 540 380 600Z" fill="#c62828" opacity=".13"/>
+  <path d="M152 246 C140 172 190 138 240 138 C292 138 338 172 326 246 L338 280 Q318 276 310 250 L298 194 Q268 174 236 176 Q196 184 180 216 L170 252 Q160 276 142 282Z" fill="#a52a1e"/>
+  <g transform="rotate(14 342 450)">
+      <rect x="336" y="180" width="12" height="310" rx="6" fill="#cfd8dc"/>
+      <rect x="322" y="160" width="40" height="14" rx="7" fill="#f5b82e"/>
+      <rect x="330" y="174" width="24" height="70" rx="10" fill="#6d4c41"/>
+    </g>
+    <path d="M60 600 Q86 508 156 460 L196 430 L180 540 Q140 566 128 600Z" fill="#101010"/>
+    <path d="M364 600 Q400 520 430 540 L440 600Z" fill="#101010" opacity=".8"/>
+  <path d="M56 600 C70 498 126 442 196 424 L284 424 C354 442 410 498 424 600 Z" fill="url(#cloth-shanks)"/>
+  <path d="M190 432 L240 540 L292 432 L272 420 L240 462 L210 420Z" fill="#f4f1ea"/>
+      <path d="M190 432 L240 540 L292 432" fill="none" stroke="#3e2723" stroke-width="6"/>
+      <path d="M60 600 Q74 512 136 468 L196 424 L184 532 Q148 558 138 600Z" fill="#101010"/>
+      <path d="M300 520 Q360 520 390 600 L330 600 Q318 560 294 548Z" fill="#101010"/>
+      <g fill="#f5b82e"><circle cx="240" cy="500" r="4"/><circle cx="240" cy="530" r="4"/></g>
+  
+    <path d="M208 326 h64 v58 q-32 24 -64 0 Z" fill="#ba7e47"/>
+    <ellipse cx="240" cy="242" rx="86" ry="100" fill="#dda06a"/>
+    <circle cx="152" cy="256" r="15" fill="#dda06a"/>
+    <circle cx="328" cy="256" r="15" fill="#dda06a"/>
+    <path d="M181 315 Q240 346 299 315 Q284 358 240 362 Q196 358 181 315Z" fill="#ba7e47" opacity=".2"/>
+  
+  <path d="M156 238 C148 174 192 144 242 144 C294 146 330 178 324 238 C308 200 286 184 258 180 C222 174 188 190 172 222 Z" fill="#a52a1e"/>
+      <path d="M166 206 q54 -44 144 -8" stroke="#c53a2b" stroke-width="6" fill="none" opacity=".6"/>
+  
+  <g>
+    <path d="M238 264 Q231 280 243 282" stroke="#ba7e47" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M183 228 Q202 230 221 242" stroke="#7b1d15" stroke-width="7" fill="none" stroke-linecap="round"/>
+       <path d="M259 242 Q278 230 297 228" stroke="#7b1d15" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="205" cy="252" rx="17" ry="12" fill="#fffdf7"/>
+    <ellipse cx="276" cy="252" rx="17" ry="12" fill="#fffdf7"/>
+    <ellipse cx="206" cy="254" rx="7.5" ry="9.5" fill="#4a3423"/>
+    <ellipse cx="275" cy="254" rx="7.5" ry="9.5" fill="#4a3423"/>
+    <circle cx="208" cy="250" r="2.4" fill="#ffffff" opacity=".9"/>
+    <circle cx="277" cy="250" r="2.4" fill="#ffffff" opacity=".9"/>
+    
+  
+      <path d="M266 228 l20 34 M276 226 l18 30 M286 226 l16 26" stroke="#a95f43" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+      <path d="M182 300 q-6 34 4 60 M298 300 q6 34 -4 60" stroke="#8f6b4a" stroke-width="5" fill="none" opacity=".28"/>
+      <path d="M214 306 Q242 320 270 298" stroke="#6b2c28" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M168 312 q-4 30 8 54 M312 312 q4 30 -8 54" stroke="#8f6b4a" stroke-width="7" fill="none" opacity=".35"/>
+    <path d="M172 360 q68 30 136 0" stroke="#8f6b4a" stroke-width="7" fill="none" opacity=".25"/>
+  <path d="M0 548 Q120 520 240 542 T480 534 V600 H0 Z" fill="#040a14" opacity=".42"/>
+  <rect x="12" y="12" width="456" height="576" rx="22" fill="none" stroke="#f5b82e" stroke-opacity=".5" stroke-width="3"/>
+  <path d="M240 8 l10 12 -10 12 -10 -12 Z" fill="#fafafa" opacity=".8"/>
+</svg>

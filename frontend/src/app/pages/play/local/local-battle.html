@@ -1,0 +1,88 @@
+<main class="game-shell battle-page">
+  <header class="battle-page__header">
+    <a class="link-back" routerLink="/play">← Modalidades</a>
+    <div class="battle-page__titles">
+      <p class="game-kicker">Duelo contra CPU · {{ difficulty() }}</p>
+      <h1 class="game-title battle-page__title">{{ names()[0] }} <span class="game-title--gold">vs</span> {{ names()[1] }}</h1>
+    </div>
+    <div class="battle-page__badges">
+      <span class="game-chip game-chip--ok">{{ playerCharacter()?.name ?? 'Tu personaje' }}</span>
+      <span class="game-chip game-chip--danger">CPU · {{ cpuCharacter()?.name ?? 'Rival' }}</span>
+      @if (cpuThinking()) {
+        <span class="game-chip game-chip--warn" role="status">La CPU piensa…</span>
+      }
+    </div>
+  </header>
+
+  @if (state(); as battle) {
+    <div class="battle-wrap">
+      <app-battle-arena
+        [battle]="battle"
+        [viewerSeat]="playerSeat"
+        [legalActions]="legalActions()"
+        [canAct]="canAct() && battle.status === 'active'"
+        [busy]="acting()"
+        [thinking]="cpuThinking()"
+        [perspective]="'remote'"
+        [seatNames]="names()"
+        [stage]="stage()"
+        [stageKey]="battleId() ?? (battle.fighters[0].characterId + battle.fighters[1].characterId)"
+        (actionChosen)="choose($event)"
+        (finishRequested)="finish()"
+      />
+      @if (paused()) {
+        <div class="pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <p class="game-kicker">Combate en pausa</p>
+          <h2 id="pause-title" class="pause__title">Pausa</h2>
+          <p class="hint">La IA y el turno están detenidos. Puedes continuar, ajustar preferencias o salir.</p>
+          <div class="pause__actions">
+            <button type="button" class="game-button" (click)="resume()">Continuar combate</button>
+            <a class="game-button game-button--ghost" routerLink="/settings">Configuración</a>
+            <button type="button" class="game-button game-button--ghost battle-danger" (click)="surrender()">
+              Rendirse
+            </button>
+            <button type="button" class="game-button game-button--ghost" (click)="finish()">Salir del combate</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="tools">
+      @if (battle.status === 'active') {
+        <button type="button" class="game-button game-button--ghost" (click)="togglePause()">
+          {{ paused() ? 'Reanudar' : 'Pausa' }}
+        </button>
+        <button type="button" class="game-button game-button--ghost battle-danger" (click)="surrender()">
+          Rendirse
+        </button>
+      }
+      <button type="button" class="game-button game-button--ghost" (click)="finish()">Salir del combate</button>
+    </div>
+
+    @if (actionError(); as message) {
+      <p class="alert alert--error" role="alert">{{ message }}</p>
+    }
+
+    @if (recordedOutcome(); as outcome) {
+      <p class="alert alert--ok" role="status">
+        @switch (outcome) {
+          @case ('win') {
+            Victoria registrada. Ya tienes {{ wins() }}
+            {{ wins() === 1 ? 'victoria local' : 'victorias locales' }}.
+          }
+          @case ('loss') {
+            Derrota registrada. La CPU ganó este duelo.
+          }
+          @case ('draw') {
+            Empate registrado.
+          }
+        }
+      </p>
+    }
+  } @else {
+    <section class="game-panel">
+      <p class="alert" role="status">No hay ningún combate en curso.</p>
+      <a class="game-button game-button--ghost" routerLink="/play/local">Preparar un combate</a>
+    </section>
+  }
+</main>

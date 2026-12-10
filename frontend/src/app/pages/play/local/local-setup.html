@@ -1,0 +1,141 @@
+<main class="game-shell setup-page game-backdrop page-bg--wano">
+  <header class="setup-hero">
+    <a class="link-back" routerLink="/play">← Modalidades</a>
+    <p class="game-kicker">Modo individual · Contra CPU</p>
+    <h1 class="game-title">Elige tu <span class="game-title--gold">pirata</span></h1>
+    <p class="page__lead">
+      La CPU usará el mismo motor de combate que tú. No tiene ventajas ocultas: solo decide distinto según la
+      dificultad. Tus victorias locales desbloquean personajes en este navegador ({{ wins() }}
+      {{ wins() === 1 ? 'victoria' : 'victorias' }}).
+    </p>
+  </header>
+
+  <section class="versus-board" aria-label="Jugador contra CPU">
+    <article class="fighter-pick game-panel" [style.--fighter-accent]="playerCharacter()?.theme?.primary ?? '#f5b82e'">
+      <div class="fighter-pick__head">
+        <span class="game-chip game-chip--ok">Tú</span>
+        <span class="fighter-pick__role">Lado izquierdo</span>
+      </div>
+      @if (playerCharacter(); as character) {
+        <div class="fighter-pick__art">
+          <img [src]="spriteOf(character)" [alt]="'Sprite de combate de ' + character.name" />
+        </div>
+        <h2 class="fighter-pick__name">{{ character.name }}</h2>
+        <p class="fighter-pick__line">{{ fruitName(character) }} · {{ hakiText(character) }}</p>
+        <div class="fighter-pick__stats">
+          <span class="game-stat"><span class="game-stat__label">Vida</span><span class="game-stat__value">{{ character.stats.maxHp }}</span></span>
+          <span class="game-stat"><span class="game-stat__label">Ataque</span><span class="game-stat__value">{{ character.stats.attack }}</span></span>
+          <span class="game-stat"><span class="game-stat__label">Defensa</span><span class="game-stat__value">{{ character.stats.defense }}</span></span>
+          <span class="game-stat"><span class="game-stat__label">Velocidad</span><span class="game-stat__value">{{ character.stats.speed }}</span></span>
+        </div>
+      } @else {
+        <p class="fighter-pick__empty">Elige un personaje abajo.</p>
+      }
+      <label class="field">
+        <span class="field__label">Tu nombre</span>
+        <input class="input" maxlength="24" [(ngModel)]="playerName" name="playerName" autocomplete="nickname" />
+      </label>
+    </article>
+
+    <div class="versus-board__mark">
+      <p class="game-vs">VS</p>
+      <p class="versus-board__label">Duelo por turnos</p>
+    </div>
+
+    <article class="fighter-pick fighter-pick--cpu game-panel" [style.--fighter-accent]="cpuCharacter()?.theme?.primary ?? '#ff7a7a'">
+      <div class="fighter-pick__head">
+        <span class="game-chip game-chip--danger">CPU</span>
+        <span class="fighter-pick__role">Lado derecho</span>
+      </div>
+      @if (cpuCharacter(); as character) {
+        <div class="fighter-pick__art">
+          <img [src]="spriteOf(character)" [alt]="'Sprite de combate de ' + character.name" />
+        </div>
+        <h2 class="fighter-pick__name">{{ character.name }}</h2>
+        <p class="fighter-pick__line">{{ fruitName(character) }} · {{ hakiText(character) }}</p>
+        <div class="fighter-pick__stats">
+          <span class="game-stat"><span class="game-stat__label">Vida</span><span class="game-stat__value">{{ character.stats.maxHp }}</span></span>
+          <span class="game-stat"><span class="game-stat__label">Ataque</span><span class="game-stat__value">{{ character.stats.attack }}</span></span>
+          <span class="game-stat"><span class="game-stat__label">Defensa</span><span class="game-stat__value">{{ character.stats.defense }}</span></span>
+          <span class="game-stat"><span class="game-stat__label">Velocidad</span><span class="game-stat__value">{{ character.stats.speed }}</span></span>
+        </div>
+      } @else {
+        <p class="fighter-pick__empty">La CPU está eligiendo rival…</p>
+      }
+      <button type="button" class="game-button game-button--ghost" (click)="rerollCpu()">
+        Elegir otro rival
+      </button>
+    </article>
+  </section>
+
+  <section class="game-panel difficulty" aria-labelledby="difficulty-title">
+    <h2 id="difficulty-title" class="game-panel__title">Dificultad de la CPU</h2>
+    <div class="difficulty__options" role="group" aria-label="Dificultad">
+      @for (item of difficulties; track item.id) {
+        <button
+          type="button"
+          class="difficulty__option"
+          [class.difficulty__option--active]="difficulty() === item.id"
+          [attr.aria-pressed]="difficulty() === item.id"
+          (click)="setDifficulty(item.id)"
+        >
+          <span class="difficulty__name">{{ item.name }}</span>
+          <span class="difficulty__text">{{ item.description }}</span>
+        </button>
+      }
+    </div>
+    <p class="hint">{{ difficultyInfo().name }}: {{ difficultyInfo().description }}</p>
+  </section>
+
+  <section class="game-panel stage-picker" aria-labelledby="stage-title">
+    <div class="stage-picker__head">
+      <h2 id="stage-title" class="game-panel__title">Escenario</h2>
+      <span class="game-chip game-chip--warn">{{ stages.length }} fondos únicos</span>
+    </div>
+    <div class="stage-grid" role="group" aria-label="Escenario de combate">
+      @for (stage of stages; track stage.id) {
+        <button
+          type="button"
+          class="stage-option"
+          [class.stage-option--active]="selectedStage() === stage.id"
+          [attr.aria-pressed]="selectedStage() === stage.id"
+          (click)="selectStage(stage.id)"
+        >
+          <img [src]="stage.image" alt="" loading="lazy" />
+          <span class="stage-option__name">{{ stage.label }}</span>
+        </button>
+      }
+    </div>
+    <p class="hint">Cada escenario usa un fondo propio. El combate se jugará en el que elijas.</p>
+  </section>
+
+  <section class="game-panel roster" aria-labelledby="roster-title">
+    <div class="roster__head">
+      <h2 id="roster-title" class="game-panel__title">Tu personaje</h2>
+      <span class="game-chip">{{ unlockedIds().length }} / {{ characters.length }} desbloqueados</span>
+    </div>
+    <div class="roster__grid">
+      @for (character of characters; track character.id) {
+        <app-character-card
+          [character]="character"
+          [locked]="!isUnlocked(character.id)"
+          [requiredWins]="requiredWins(character.id)"
+          [selected]="selectedCharacterId() === character.id"
+          (chosen)="choose($event)"
+        />
+      }
+    </div>
+    <p class="hint">
+      Los personajes bloqueados se desbloquean con victorias locales. La CPU solo elige entre los que ya tienes
+      disponibles.
+    </p>
+  </section>
+
+  @if (error(); as message) {
+    <p class="alert alert--error" role="alert">{{ message }}</p>
+  }
+
+  <button type="button" class="game-button game-button--block setup-start" [disabled]="!canStart()" (click)="start()">
+    Comenzar combate contra CPU
+  </button>
+</main>

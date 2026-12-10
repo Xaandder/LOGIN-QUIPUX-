@@ -1,0 +1,18 @@
+# Dependencias y compilados
+node_modules/
+dist/
+.angular/
+backend/src/generated/
+
+# Secretos locales: nunca se suben al repositorio
+.env
+.env.*
+!.env.example
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json

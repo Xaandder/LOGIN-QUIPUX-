@@ -1,0 +1,88 @@
+<article class="detail game-panel" aria-labelledby="detail-title">
+  <header class="detail__head">
+    <h2 id="detail-title" class="detail__name">{{ character().name }}</h2>
+    <p class="detail__tags">
+      <span class="game-chip">{{ archetype() }}</span>
+      <span class="game-chip">Afinidad: {{ affinity() }}</span>
+      @if (unlocked()) {
+        <span class="game-chip game-chip--ok">Desbloqueado</span>
+      } @else {
+        <span class="game-chip game-chip--danger">
+          Bloqueado · {{ requiredWins() }} {{ requiredWins() === 1 ? 'victoria' : 'victorias' }}
+        </span>
+      }
+    </p>
+  </header>
+
+  <div class="detail__body">
+    <img class="detail__art" [src]="character().image" alt="" />
+    <div class="detail__text">
+      <p>{{ character().description }}</p>
+      <p class="hint">
+        Canon: {{ character().canon.verified ? 'verificado.' : 'pendiente de verificación.' }}
+        {{ character().canon.notes }}
+      </p>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="stats-title">
+    <h3 id="stats-title" class="block__title">Estadísticas</h3>
+    <dl class="stats">
+      <div><dt>PS máximos</dt><dd>{{ character().stats.maxHp }}</dd></div>
+      <div><dt>Ataque</dt><dd>{{ character().stats.attack }}</dd></div>
+      <div><dt>Defensa</dt><dd>{{ character().stats.defense }}</dd></div>
+      <div><dt>Velocidad</dt><dd>{{ character().stats.speed }}</dd></div>
+      <div><dt>Energía máxima</dt><dd>{{ character().maxEnergy }}</dd></div>
+    </dl>
+    <p class="hint">Débil contra: {{ weaknesses() }} · Resiste: {{ resistances() }}</p>
+  </section>
+
+  <section class="block" aria-labelledby="fruit-title">
+    <h3 id="fruit-title" class="block__title">Fruta del Diablo</h3>
+    @if (fruit(); as devilFruit) {
+      <p><strong>{{ devilFruit.name }}</strong> · {{ categoryLabel(devilFruit.category) }}</p>
+      <p class="hint">{{ devilFruit.description }}</p>
+    } @else {
+      <p class="hint">Sin fruta del Diablo.</p>
+    }
+  </section>
+
+  <section class="block" aria-labelledby="haki-title">
+    <h3 id="haki-title" class="block__title">Haki</h3>
+    @for (haki of hakiList(); track haki.id) {
+      <div class="haki">
+        <p><strong>{{ haki.name }}</strong> <span class="hint">({{ haki.japaneseName }})</span></p>
+        <p class="hint">{{ haki.description }} {{ haki.mechanic }}</p>
+      </div>
+    } @empty {
+      <p class="hint">Sin Haki registrado.</p>
+    }
+  </section>
+
+  <section class="block" aria-labelledby="moves-title">
+    <h3 id="moves-title" class="block__title">Habilidades</h3>
+    <ol class="moves">
+      @for (move of moves(); track move.id) {
+        <li class="move" [class.move--ultimate]="move.kind === 'definitiva'">
+          <div class="move__head">
+            <h4 class="move__name">{{ move.name }}</h4>
+            <span class="game-chip">{{ kindLabel(move.kind) }}</span>
+          </div>
+          <p class="move__meta">
+            {{ elementText(move.element) }} · Potencia {{ move.power }} · Precisión {{ move.accuracy }}% · Energía
+            {{ move.energyCost }}
+          </p>
+          <p>{{ move.description }}</p>
+          @if (move.effects.length > 0) {
+            <p class="move__effects">
+              Efectos:
+              @for (effect of move.effects; track $index; let last = $last) {
+                {{ effectText(effect) }}{{ last ? '' : ', ' }}
+              }
+            </p>
+          }
+        </li>
+      }
+    </ol>
+  </section>
+</article>

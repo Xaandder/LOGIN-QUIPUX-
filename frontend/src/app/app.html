@@ -1,0 +1,27 @@
+<header class="app-header">
+  <a class="brand" routerLink="/">
+    <span class="brand__mark" aria-hidden="true">OP</span>
+    <span class="brand__name">One Piece: Battle Arena</span>
+  </a>
+
+  <nav class="app-nav" aria-label="Navegación principal">
+    <a class="app-nav__link" routerLink="/play" routerLinkActive="app-nav__link--active">Jugar</a>
+    <a class="app-nav__link app-nav__link--online" routerLink="/play/online" routerLinkActive="app-nav__link--active">Online</a>
+    <a class="app-nav__link" routerLink="/characters" routerLinkActive="app-nav__link--active">Personajes</a>
+    <a class="app-nav__link" routerLink="/stats" routerLinkActive="app-nav__link--active">Estadísticas</a>
+    <a class="app-nav__link" routerLink="/settings" routerLinkActive="app-nav__link--active">Configuración</a>
+    @if (auth.isAuthenticated()) {
+      <a class="app-nav__link" routerLink="/profile" routerLinkActive="app-nav__link--active">
+        {{ auth.me()?.user.displayName }}
+      </a>
+    } @else {
+      <a class="app-nav__link" routerLink="/login" routerLinkActive="app-nav__link--active">Iniciar sesión</a>
+    }
+  </nav>
+</header>
+
+<router-outlet />
+
+<footer class="app-footer">
+  <p>Proyecto fan sin ánimo de lucro. One Piece pertenece a Eiichiro Oda y Shueisha.</p>
+</footer>

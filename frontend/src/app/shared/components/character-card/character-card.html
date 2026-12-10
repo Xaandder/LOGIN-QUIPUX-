@@ -1,0 +1,29 @@
+<button
+  type="button"
+  class="char-card"
+  [class.char-card--locked]="locked()"
+  [class.char-card--selected]="selected()"
+  [disabled]="disabled()"
+  [attr.aria-pressed]="selected()"
+  (click)="chosen.emit(character())"
+>
+  <span class="char-card__frame" aria-hidden="true"></span>
+  @if (selected()) {
+    <span class="char-card__selected-mark" aria-hidden="true">✓</span>
+  }
+  <span class="char-card__art">
+    <img [src]="character().image" alt="" loading="lazy" />
+    @if (locked()) {
+      <span class="char-card__lock" aria-hidden="true">Bloqueado</span>
+    }
+  </span>
+  <span class="char-card__name">{{ character().name }}</span>
+  <span class="char-card__type">{{ archetypeLabel() }}</span>
+  <span class="char-card__state">
+    @if (locked()) {
+      {{ requiredWins() }} {{ requiredWins() === 1 ? 'victoria' : 'victorias' }} para desbloquear
+    } @else {
+      Disponible
+    }
+  </span>
+</button>

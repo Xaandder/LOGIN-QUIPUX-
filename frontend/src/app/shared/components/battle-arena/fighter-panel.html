@@ -1,0 +1,52 @@
+<article
+  class="fighter"
+  [class.fighter--active]="view().active"
+  [class.fighter--attacking]="attacking()"
+  [class.fighter--hit]="hit()"
+  [style.--fighter-primary]="view().primary"
+  [style.--fighter-secondary]="view().secondary"
+>
+  <div class="fighter__info">
+    <p class="fighter__player">
+      <span>{{ view().label }}</span>
+      @if (view().active) {
+        <span class="fighter__turn">▶ Turno</span>
+      }
+    </p>
+    <h3 class="fighter__name">{{ view().name }}</h3>
+
+    <div
+      class="meter meter--hp meter--{{ hpTone() }}"
+      role="meter"
+      [attr.aria-label]="'Vida de ' + view().name"
+      [attr.aria-valuemin]="0"
+      [attr.aria-valuemax]="view().fighter.maxHp"
+      [attr.aria-valuenow]="view().fighter.hp"
+      [attr.aria-valuetext]="view().fighter.hp + ' de ' + view().fighter.maxHp + ' PS'"
+    >
+      <span class="meter__fill meter__fill--hp" [style.width.%]="hpPercent()"></span>
+    </div>
+    <p class="fighter__stat">PS {{ view().fighter.hp }} / {{ view().fighter.maxHp }}</p>
+
+    <div
+      class="meter meter--energy"
+      role="meter"
+      [attr.aria-label]="'Energía de ' + view().name"
+      [attr.aria-valuemin]="0"
+      [attr.aria-valuemax]="view().fighter.maxEnergy"
+      [attr.aria-valuenow]="view().fighter.energy"
+      [attr.aria-valuetext]="view().fighter.energy + ' de ' + view().fighter.maxEnergy"
+    >
+      <span class="meter__fill meter__fill--energy" [style.width.%]="energyPercent()"></span>
+    </div>
+    <p class="fighter__stat">Energía {{ view().fighter.energy }} / {{ view().fighter.maxEnergy }}</p>
+
+    <ul class="fighter__statuses" aria-label="Estados alterados">
+      @for (status of view().fighter.statuses; track status.id) {
+        <li class="tag">{{ statusLabel(status.id) }} · {{ status.remainingTurns }} t</li>
+      } @empty {
+        <li class="tag">Sin estados</li>
+      }
+    </ul>
+  </div>
+</article>

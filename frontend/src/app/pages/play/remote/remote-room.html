@@ -1,0 +1,342 @@
+<main
+  class="game-shell remote-page game-backdrop"
+  [class.page-bg--marineford]="isOnline"
+  [class.page-bg--baratie]="!isOnline"
+>
+  <header class="page__header">
+    <a class="link-back" routerLink="/play">← Modalidades</a>
+    <h1 class="page__title">{{ isOnline ? 'Combate online' : 'Combate por Wi-Fi' }}</h1>
+    <p class="page__lead">
+      @if (isOnline) {
+        Salas privadas o emparejamiento con otros jugadores conectados. Tu progreso y tus personajes son los de tu
+        cuenta.
+      } @else {
+        Juega contra otra persona en la misma red local. No necesitas cuenta: comparte el código de sala.
+      }
+    </p>
+  </header>
+
+  @if (loading()) {
+    <section class="game-panel" aria-live="polite">
+      <p class="alert" role="status">Conectando con el servidor…</p>
+    </section>
+  } @else {
+    @if (connectionError(); as message) {
+      <div class="alert alert--error" role="alert">
+        <p>{{ message }}</p>
+        <button type="button" class="game-button game-button--ghost" (click)="retryConnection()">Reintentar</button>
+        @if (isOnline && !auth.isAuthenticated()) {
+          <a class="game-button game-button--ghost" routerLink="/login">Iniciar sesión</a>
+        }
+      </div>
+    }
+
+    @if (closedMessage(); as message) {
+      <div class="alert" role="status">
+        <p>{{ message }}</p>
+        <button type="button" class="game-button game-button--ghost" (click)="dismissErrors()">Entendido</button>
+      </div>
+    }
+
+    @if (serverError(); as message) {
+      <div class="alert alert--error" role="alert">
+        <p>{{ message }}</p>
+        <button type="button" class="game-button game-button--ghost" (click)="dismissErrors()">Cerrar</button>
+      </div>
+    }
+
+    @if (localError(); as message) {
+      <div class="alert alert--error" role="alert">
+        <p>{{ message }}</p>
+        <button type="button" class="game-button game-button--ghost" (click)="dismissErrors()">Cerrar</button>
+      </div>
+    }
+
+    @if (notice(); as message) {
+      <p class="alert alert--ok" role="status">{{ message }}</p>
+    }
+
+    @if (!connected() && !connectionError()) {
+      <p class="alert" role="status">
+        Conexión perdida. Intentando reconectar… La sala te espera durante un minuto.
+      </p>
+    }
+
+    @if (battle(); as snapshot) {
+      <section class="battle-head panel" aria-labelledby="battle-title">
+        <h2 id="battle-title" class="panel__title">
+          {{ snapshot.battle.status === 'finished' ? 'Combate terminado' : 'Combate en curso' }}
+        </h2>
+        @if (room(); as currentRoom) {
+          <p class="hint">
+            Sala <strong>{{ currentRoom.code }}</strong> · {{ snapshot.battle.turn }} turnos · Tu asiento:
+            {{ snapshot.mySeat === 0 ? 'Jugador 1' : 'Jugador 2' }}
+          </p>
+        }
+      </section>
+
+      <app-battle-arena
+        [battle]="snapshot.battle"
+        [viewerSeat]="snapshot.mySeat"
+        [legalActions]="legalActions()"
+        [canAct]="canAct()"
+        [busy]="actionBusy()"
+        [perspective]="'remote'"
+        [seatNames]="seatNames()"
+        [stageKey]="stageKey()"
+        (actionChosen)="chooseAction($event)"
+        (finishRequested)="finishBattle()"
+      />
+
+      <div class="tools">
+        @if (snapshot.battle.status === 'active') {
+          <button type="button" class="game-button game-button--ghost game-button--danger" [disabled]="submitting()" (click)="surrender()">
+            Rendirse
+          </button>
+        }
+        @if (snapshot.battle.status === 'finished') {
+          <button type="button" class="game-button game-button--ghost" [disabled]="submitting()" (click)="finishBattle()">
+            Volver al vestíbulo
+          </button>
+        }
+      </div>
+    } @else if (room(); as currentRoom) {
+      <section class="game-panel room" aria-labelledby="room-title">
+        <div class="room__head">
+          <div>
+            <p class="room__label">Código de sala</p>
+            <p class="room__code">{{ currentRoom.code }}</p>
+          </div>
+          <button type="button" class="game-button game-button--ghost" (click)="copyCode()">
+            {{ copied() ? '¡Copiado!' : 'Copiar código' }}
+          </button>
+        </div>
+        <p class="hint">
+          @switch (currentRoom.status) {
+            @case ('waiting') {
+              Esperando a que se una el segundo jugador. Comparte el código.
+            }
+            @case ('selecting') {
+              Elige personaje y pulsa «Listo». El anfitrión inicia el combate cuando ambos estéis listos.
+            }
+            @default {
+              Sala lista.
+            }
+          }
+        </p>
+
+        <div class="versus">
+          <article class="player-card" [class.player-card--you]="myPlayer()?.seat === 0">
+            <p class="player-card__label">Jugador 1 {{ currentRoom.hostSeat === 0 ? '· Anfitrión' : '' }}</p>
+            @if (playerAt(0); as player) {
+              <p class="player-card__name">{{ player.name }}{{ currentRoom.mySeat === 0 ? ' (tú)' : '' }}</p>
+              @if (characterOf(player); as character) {
+                <img class="player-card__art" [src]="spriteOf(character)" alt="" />
+                <p class="player-card__character">{{ character.name }}</p>
+              }
+              <p class="player-card__state">
+                <span class="game-chip" [class.tag--ok]="player.ready">{{ player.ready ? 'Listo' : 'Sin preparar' }}</span>
+                <span class="game-chip" [class.tag--warn]="!player.connected">
+                  {{ player.connected ? 'Conectado' : 'Reconectando' }}
+                </span>
+              </p>
+            } @else {
+              <p class="player-card__empty">Esperando jugador…</p>
+            }
+          </article>
+
+          <p class="versus__mark game-vs" aria-hidden="true">VS</p>
+
+          <article class="player-card" [class.player-card--you]="myPlayer()?.seat === 1">
+            <p class="player-card__label">Jugador 2 {{ currentRoom.hostSeat === 1 ? '· Anfitrión' : '' }}</p>
+            @if (playerAt(1); as player) {
+              <p class="player-card__name">{{ player.name }}{{ currentRoom.mySeat === 1 ? ' (tú)' : '' }}</p>
+              @if (characterOf(player); as character) {
+                <img class="player-card__art" [src]="spriteOf(character)" alt="" />
+                <p class="player-card__character">{{ character.name }}</p>
+              }
+              <p class="player-card__state">
+                <span class="game-chip" [class.tag--ok]="player.ready">{{ player.ready ? 'Listo' : 'Sin preparar' }}</span>
+                <span class="game-chip" [class.tag--warn]="!player.connected">
+                  {{ player.connected ? 'Conectado' : 'Reconectando' }}
+                </span>
+              </p>
+            } @else {
+              <p class="player-card__empty">Esperando jugador…</p>
+            }
+          </article>
+        </div>
+
+        <div class="room__actions">
+          <button
+            type="button"
+            class="game-button"
+            [disabled]="!canReady() || submitting()"
+            (click)="toggleReady()"
+          >
+            {{ isReady() ? 'Cancelar «Listo»' : 'Estoy listo' }}
+          </button>
+          @if (isHost()) {
+            <button
+              type="button"
+              class="game-button game-button--ghost"
+              [disabled]="!canStart() || submitting()"
+              (click)="startBattle()"
+            >
+              Iniciar combate
+            </button>
+          } @else {
+            <p class="hint">El anfitrión inicia el combate cuando ambos estéis listos.</p>
+          }
+          <button type="button" class="game-button game-button--ghost game-button--danger" [disabled]="submitting()" (click)="leaveRoom()">
+            Salir de la sala
+          </button>
+        </div>
+      </section>
+
+      <section class="game-panel" aria-labelledby="room-roster-title">
+        <h2 id="room-roster-title" class="panel__title">Tu personaje</h2>
+        <div class="card-grid">
+          @for (character of availableCharacters(); track character.id) {
+            <app-character-card
+              [character]="character"
+              [selected]="isSelected(character.id)"
+              [disabled]="submitting()"
+              (chosen)="selectCharacter($event.id)"
+            />
+          }
+        </div>
+        @if (isOnline) {
+          <p class="hint">Solo aparecen los personajes desbloqueados en tu cuenta.</p>
+        }
+      </section>
+    } @else {
+      <section class="game-panel" aria-labelledby="identity-title">
+        <h2 id="identity-title" class="panel__title">{{ isOnline ? 'Tu cuenta' : 'Tu nombre' }}</h2>
+        @if (isOnline) {
+          @if (auth.me(); as me) {
+            <p class="hint">
+              Sesión iniciada como <strong>{{ me.user.displayName }}</strong> · {{ me.stats.wins }} victorias
+            </p>
+          } @else {
+            <p class="alert" role="status">Cargando tu cuenta…</p>
+          }
+        } @else {
+          <label class="field">
+            <span class="field__label">Nombre visible en la sala</span>
+            <input
+              class="input"
+              maxlength="24"
+              [value]="playerName()"
+              placeholder="Pirata"
+              autocomplete="nickname"
+              (input)="setPlayerName($event)"
+            />
+          </label>
+        }
+      </section>
+
+      @if (matchmaking() === 'searching') {
+        <section class="game-panel searching" aria-live="polite">
+          <p class="searching__pulse" aria-hidden="true"></p>
+          <h2 class="panel__title">Buscando rival…</h2>
+          <p class="hint">Te avisaremos en cuanto haya otro jugador disponible. Tus personajes están fijados.</p>
+          <button type="button" class="game-button game-button--ghost" [disabled]="submitting()" (click)="cancelSearch()">
+            Cancelar búsqueda
+          </button>
+        </section>
+      } @else {
+        <section class="game-panel" aria-labelledby="lobby-title">
+          <h2 id="lobby-title" class="panel__title">Entrar en partida</h2>
+          <div class="tabs" role="group" aria-label="Formas de entrar">
+            @if (isOnline) {
+              <button
+                type="button"
+                class="tabs__tab"
+                [class.tabs__tab--active]="entryTab() === 'matchmaking'"
+                [attr.aria-pressed]="entryTab() === 'matchmaking'"
+                (click)="setTab('matchmaking')"
+              >
+                Buscar partida
+              </button>
+            }
+            <button
+              type="button"
+              class="tabs__tab"
+              [class.tabs__tab--active]="entryTab() === 'create'"
+              [attr.aria-pressed]="entryTab() === 'create'"
+              (click)="setTab('create')"
+            >
+              Crear sala
+            </button>
+            <button
+              type="button"
+              class="tabs__tab"
+              [class.tabs__tab--active]="entryTab() === 'join'"
+              [attr.aria-pressed]="entryTab() === 'join'"
+              (click)="setTab('join')"
+            >
+              Unirse con código
+            </button>
+          </div>
+
+          @switch (entryTab()) {
+            @case ('matchmaking') {
+              <p class="hint">
+                Se te emparejará con otro jugador conectado. Después podréis confirmar personaje y comenzar.
+              </p>
+              <button type="button" class="game-button game-button--block" [disabled]="submitting()" (click)="findMatch()">
+                Buscar partida
+              </button>
+            }
+            @case ('create') {
+              <p class="hint">Crea una sala y comparte el código con la otra persona.</p>
+              <button type="button" class="game-button game-button--block" [disabled]="submitting()" (click)="createRoom()">
+                Crear sala
+              </button>
+            }
+            @case ('join') {
+              <label class="field">
+                <span class="field__label">Código de 6 caracteres</span>
+                <input
+                  class="input input--code"
+                  maxlength="6"
+                  [value]="roomCode()"
+                  placeholder="ABC123"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  (input)="setRoomCode($event)"
+                />
+              </label>
+              <button type="button" class="game-button game-button--block" [disabled]="submitting()" (click)="joinRoom()">
+                Unirse a la sala
+              </button>
+            }
+          }
+        </section>
+
+        <section class="game-panel" aria-labelledby="roster-title">
+          <h2 id="roster-title" class="panel__title">Elige tu personaje</h2>
+          @if (availableCharacters().length === 0) {
+            <p class="alert alert--error" role="alert">No tienes personajes disponibles. Vuelve a iniciar sesión.</p>
+          } @else {
+            <div class="card-grid">
+              @for (character of availableCharacters(); track character.id) {
+                <app-character-card
+                  [character]="character"
+                  [selected]="isSelected(character.id)"
+                  [disabled]="submitting()"
+                  (chosen)="selectCharacter($event.id)"
+                />
+              }
+            </div>
+            @if (isOnline) {
+              <p class="hint">Solo aparecen los personajes desbloqueados en tu cuenta.</p>
+            }
+          }
+        </section>
+      }
+    }
+  }
+</main>

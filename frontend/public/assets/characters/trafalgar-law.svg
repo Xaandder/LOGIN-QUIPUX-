@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-label="Retrato estilizado del personaje">
+  <defs>
+    <linearGradient id="bg-trafalgar-law" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#37474f"/>
+      <stop offset="0.55" stop-color="#12233c"/>
+      <stop offset="1" stop-color="#060d1a"/>
+    </linearGradient>
+    <radialGradient id="halo-trafalgar-law" cx="0.5" cy="0.36" r="0.55">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.65" stop-color="#90caf9" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#90caf9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloth-trafalgar-law" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a232c"/>
+      <stop offset="1" stop-color="#060d1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="600" rx="28" fill="url(#bg-trafalgar-law)"/>
+  <circle cx="240" cy="238" r="196" fill="url(#halo-trafalgar-law)"/>
+  <g stroke="#90caf9" stroke-width="2.5" fill="none" opacity=".16">
+      <circle cx="240" cy="250" r="150"/><circle cx="240" cy="250" r="182"/>
+      <path d="M90 250 H390 M240 60 V440"/>
+      <circle cx="360" cy="130" r="26"/><circle cx="102" cy="388" r="18"/>
+    </g>
+  <circle cx="240" cy="242" r="190" fill="none" stroke="#90caf9" stroke-opacity=".22" stroke-width="3"/>
+  <circle cx="240" cy="242" r="172" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1.5"/>
+  
+  <path d="M150 250 C140 166 190 132 240 132 C294 132 342 170 328 252 L344 300 Q322 296 312 270 L300 200 Q268 174 226 178 Q188 186 174 220 L164 292 Q154 300 146 296Z" fill="#1d1c20"/>
+  <g transform="rotate(-24 150 470)">
+      <rect x="108" y="150" width="18" height="360" rx="8" fill="#101820" stroke="#90caf9" stroke-width="2" opacity=".9"/>
+      <rect x="96" y="112" width="42" height="46" rx="10" fill="#cfd8dc"/>
+      <rect x="100" y="158" width="34" height="12" rx="6" fill="#90caf9"/>
+    </g>
+  <path d="M56 600 C70 498 126 442 196 424 L284 424 C354 442 410 498 424 600 Z" fill="url(#cloth-trafalgar-law)"/>
+  <path d="M176 432 L240 520 L304 432 L286 420 L240 456 L194 420Z" fill="#9fb4c7" opacity=".35"/>
+      <path d="M64 600 Q80 500 146 458 L196 424 L180 538 Q150 566 142 600Z" fill="#0f171e"/>
+      <path d="M416 600 Q400 500 334 458 L284 424 L300 538 Q330 566 338 600Z" fill="#0f171e"/>
+      <path d="M168 436 Q240 480 312 436 L330 470 Q280 522 240 524 Q200 522 150 470Z" fill="#d9cdb8" opacity=".9"/>
+      <g fill="#202020">
+        <circle cx="180" cy="456" r="9"/><circle cx="212" cy="476" r="8"/><circle cx="256" cy="490" r="10"/>
+        <circle cx="292" cy="466" r="8"/><circle cx="314" cy="446" r="7"/>
+      </g>
+      <path d="M226 496 l14 -10 14 10 -14 12Z" fill="#90caf9" opacity=".75"/>
+  
+    <path d="M208 326 h64 v58 q-32 24 -64 0 Z" fill="#b57c4c"/>
+    <ellipse cx="240" cy="242" rx="86" ry="100" fill="#d8a272"/>
+    <circle cx="152" cy="256" r="15" fill="#d8a272"/>
+    <circle cx="328" cy="256" r="15" fill="#d8a272"/>
+    <path d="M181 315 Q240 346 299 315 Q284 358 240 362 Q196 358 181 315Z" fill="#b57c4c" opacity=".2"/>
+  
+  <path d="M156 240 C148 172 192 140 242 140 C296 142 330 176 324 242 C308 202 286 186 258 182 C224 176 188 192 170 226 L184 236 L166 250Z" fill="#1d1c20"/>
+      <path d="M164 208 q22 -34 52 -48 M310 206 q-12 -34 -44 -46" stroke="#2d2c32" stroke-width="7" fill="none" opacity=".7"/>
+  <path d="M154 164 C154 104 194 78 240 78 C286 78 326 104 326 164 Z" fill="#f4f1e8" stroke="#b0aca2" stroke-width="3"/>
+      <path d="M154 158 h172 v16 h-172 Z" fill="#d9d3c6"/>
+      <g fill="#1f1f1f">
+        <circle cx="180" cy="116" r="8"/><circle cx="214" cy="96" r="6"/><circle cx="250" cy="120" r="9"/>
+        <circle cx="288" cy="98" r="7"/><circle cx="308" cy="132" r="6"/><circle cx="196" cy="142" r="5"/>
+        <circle cx="268" cy="88" r="5"/><circle cx="232" cy="148" r="5"/>
+      </g>
+      <ellipse cx="240" cy="166" rx="88" ry="14" fill="#ece7dc" stroke="#b0aca2" stroke-width="2"/>
+  <g>
+    <path d="M238 264 Q231 280 243 282" stroke="#b57c4c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M183 228 Q202 230 221 242" stroke="#1d1c20" stroke-width="7" fill="none" stroke-linecap="round"/>
+       <path d="M259 242 Q278 230 297 228" stroke="#1d1c20" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="205" cy="252" rx="17" ry="11" fill="#fffdf7"/>
+      <ellipse cx="276" cy="252" rx="17" ry="11" fill="#fffdf7"/>
+      <ellipse cx="206" cy="254" rx="7" ry="8" fill="#6b7c8f"/>
+      <ellipse cx="275" cy="254" rx="7" ry="8" fill="#6b7c8f"/>
+      <path d="M188 266 q17 12 34 0 M258 266 q17 12 34 0" stroke="#8f6a4a" stroke-width="3" fill="none" opacity=".5"/>
+      <path d="M222 302 Q240 312 258 302" stroke="#6b2c28" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M218 318 Q240 332 262 318 Q248 344 232 338 Q222 330 218 318Z" fill="#1d1c20" opacity=".8"/>
+      <path d="M204 306 q-8 16 0 24 M276 306 q8 16 0 24" stroke="#1d1c20" stroke-width="3" fill="none" opacity=".5"/>
+  </g>
+  <path d="M286 330 q-10 18 4 30" stroke="#cfd8dc" stroke-width="3" fill="none" opacity=".4"/>
+      <path d="M212 516 v54 M240 524 v46 M268 516 v54" stroke="#0f171e" stroke-width="6" opacity=".7"/>
+  <path d="M0 548 Q120 520 240 542 T480 534 V600 H0 Z" fill="#040a14" opacity=".42"/>
+  <rect x="12" y="12" width="456" height="576" rx="22" fill="none" stroke="#f5b82e" stroke-opacity=".5" stroke-width="3"/>
+  <path d="M240 8 l10 12 -10 12 -10 -12 Z" fill="#90caf9" opacity=".8"/>
+</svg>

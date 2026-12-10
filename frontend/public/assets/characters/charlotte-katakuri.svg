@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-label="Retrato estilizado del personaje">
+  <defs>
+    <linearGradient id="bg-charlotte-katakuri" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#f48fb1"/>
+      <stop offset="0.55" stop-color="#12233c"/>
+      <stop offset="1" stop-color="#060d1a"/>
+    </linearGradient>
+    <radialGradient id="halo-charlotte-katakuri" cx="0.5" cy="0.36" r="0.55">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.65" stop-color="#5d4037" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#5d4037" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloth-charlotte-katakuri" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3e2723"/>
+      <stop offset="1" stop-color="#060d1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="600" rx="28" fill="url(#bg-charlotte-katakuri)"/>
+  <circle cx="240" cy="238" r="196" fill="url(#halo-charlotte-katakuri)"/>
+  <g fill="#f48fb1" opacity=".18">
+      <circle cx="90" cy="140" r="18"/><circle cx="126" cy="112" r="10"/><circle cx="384" cy="180" r="22"/>
+      <circle cx="414" cy="146" r="11"/><circle cx="350" cy="94" r="8"/>
+    </g>
+    <g stroke="#f8bbd0" stroke-width="2" fill="none" opacity=".2">
+      <path d="M40 400 Q120 360 200 400 T400 380"/><path d="M40 440 Q120 400 200 440 T400 420"/>
+    </g>
+  <circle cx="240" cy="242" r="190" fill="none" stroke="#5d4037" stroke-opacity=".22" stroke-width="3"/>
+  <circle cx="240" cy="242" r="172" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1.5"/>
+  
+  <path d="M146 250 C132 158 190 118 240 118 C294 118 348 158 334 250 L352 340 Q328 330 320 290 L308 208 Q272 180 232 182 Q190 190 174 226 L162 300 Q156 332 136 340Z" fill="#7b1fa2"/>
+      <path d="M142 280 q-10 60 6 110 M338 280 q10 60 -6 110" stroke="#7b1fa2" stroke-width="18" fill="none" stroke-linecap="round" opacity=".8"/>
+  <g transform="rotate(-12 340 320)">
+      <rect x="332" y="90" width="14" height="440" rx="7" fill="#4e342e" stroke="#d7ccc8" stroke-width="2"/>
+      <path d="M339 90 l-34 -58 h20 l22 40 l22 -40 h20 Z" fill="#cfd8dc"/>
+      <path d="M339 84 l-14 -20 M339 84 l14 -20" stroke="#cfd8dc" stroke-width="8" stroke-linecap="round"/>
+      <path d="M300 96 h78" stroke="#f5b82e" stroke-width="6"/>
+    </g>
+  <path d="M56 600 C70 498 126 442 196 424 L284 424 C354 442 410 498 424 600 Z" fill="url(#cloth-charlotte-katakuri)"/>
+  <path d="M176 432 L240 540 L304 432 L286 418 L240 468 L194 418Z" fill="#e6b98c"/>
+      <path d="M64 600 Q82 506 146 460 L196 424 L184 536 Q150 562 144 600Z" fill="#3e2723"/>
+      <path d="M416 600 Q398 506 334 460 L284 424 L296 536 Q330 562 336 600Z" fill="#3e2723"/>
+      <path d="M150 470 Q240 520 330 470 L342 512 Q240 566 138 512Z" fill="#5d4037"/>
+      <g fill="#f48fb1" opacity=".75">
+        <circle cx="172" cy="482" r="6"/><circle cx="206" cy="502" r="6"/><circle cx="274" cy="502" r="6"/><circle cx="308" cy="482" r="6"/>
+        <circle cx="240" cy="518" r="6"/>
+      </g>
+      <g fill="#5d4037" opacity=".8">
+        <path d="M150 452 q16 20 2 40 M330 452 q-16 20 -2 40"/>
+      </g>
+  
+    <path d="M208 326 h64 v58 q-32 24 -64 0 Z" fill="#c58f5f"/>
+    <ellipse cx="240" cy="242" rx="86" ry="100" fill="#e6b98c"/>
+    <circle cx="152" cy="256" r="15" fill="#e6b98c"/>
+    <circle cx="328" cy="256" r="15" fill="#e6b98c"/>
+    <path d="M181 315 Q240 346 299 315 Q284 358 240 362 Q196 358 181 315Z" fill="#c58f5f" opacity=".2"/>
+  
+  <path d="M158 238 C148 174 192 142 242 142 C294 144 330 176 324 238 C308 200 286 184 258 180 C224 174 190 190 174 224 Z" fill="#7b1fa2"/>
+      <path d="M170 208 q50 -40 140 -12" stroke="#9c27b0" stroke-width="7" fill="none" opacity=".7"/>
+  <path d="M150 300 Q240 268 330 300 L352 372 Q240 424 128 372Z" fill="#f5f0e6" stroke="#d7ccc8" stroke-width="3"/>
+      <path d="M150 330 Q240 350 330 330" fill="none" stroke="#d7ccc8" stroke-width="3"/>
+      <path d="M176 360 q26 26 64 28 q38 -2 64 -28" fill="none" stroke="#e0d6c4" stroke-width="4"/>
+      <g fill="#7b1fa2" opacity=".25">
+        <path d="M140 338 q-24 20 -14 46 q24 -2 30 -26Z"/>
+        <path d="M340 338 q24 20 14 46 q-24 -2 -30 -26Z"/>
+      </g>
+  <g>
+    <path d="M238 264 Q231 280 243 282" stroke="#c58f5f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M183 228 Q202 230 221 242" stroke="#5d4037" stroke-width="7" fill="none" stroke-linecap="round"/>
+       <path d="M259 242 Q278 230 297 228" stroke="#5d4037" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="205" cy="246" rx="16" ry="10" fill="#fffdf7"/>
+      <ellipse cx="276" cy="246" rx="16" ry="10" fill="#fffdf7"/>
+      <ellipse cx="206" cy="248" rx="6.5" ry="8" fill="#6d4c41"/>
+      <ellipse cx="275" cy="248" rx="6.5" ry="8" fill="#6d4c41"/>
+      <path d="M180 272 q60 20 120 0" fill="none" stroke="#c58f5f" stroke-width="3" opacity=".4"/>
+      <g fill="#b5654a" opacity=".7">
+        <path d="M166 306 l-10 16 M180 308 l-8 18 M326 306 l10 16 M312 308 l8 18"/>
+      </g>
+  </g>
+  <g fill="#f48fb1" opacity=".55">
+      <circle cx="158" cy="324" r="5"/><circle cx="174" cy="314" r="4"/><circle cx="322" cy="324" r="5"/><circle cx="306" cy="314" r="4"/>
+    </g>
+    <path d="M174 466 q28 16 56 0" stroke="#5d4037" stroke-width="5" fill="none" opacity=".5"/>
+  <path d="M0 548 Q120 520 240 542 T480 534 V600 H0 Z" fill="#040a14" opacity=".42"/>
+  <rect x="12" y="12" width="456" height="576" rx="22" fill="none" stroke="#f5b82e" stroke-opacity=".5" stroke-width="3"/>
+  <path d="M240 8 l10 12 -10 12 -10 -12 Z" fill="#5d4037" opacity=".8"/>
+</svg>

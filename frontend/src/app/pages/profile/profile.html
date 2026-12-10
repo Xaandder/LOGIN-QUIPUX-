@@ -1,0 +1,100 @@
+<main class="game-shell game-shell--narrow profile-page game-backdrop page-bg--arabasta">
+  <header class="profile-head">
+    <a class="link-back" routerLink="/">← Menú</a>
+    <p class="game-kicker">Cuenta online · PostgreSQL</p>
+    <h1 class="game-title">Perfil del <span class="game-title--gold">jugador</span></h1>
+  </header>
+
+  @if (auth.me(); as me) {
+    <section class="identity game-panel" aria-labelledby="identity-title">
+      <div class="identity__avatar">
+        @if (me.user.avatarUrl) {
+          <img [src]="me.user.avatarUrl" [alt]="'Imagen de perfil de ' + me.user.displayName" referrerpolicy="no-referrer" />
+        } @else {
+          <span aria-hidden="true">{{ me.user.displayName.slice(0, 1).toUpperCase() }}</span>
+        }
+      </div>
+      <div class="identity__text">
+        <h2 id="identity-title" class="identity__name">{{ me.user.displayName }}</h2>
+        <p class="identity__email">{{ me.user.email }}</p>
+        <div class="identity__chips">
+          <span class="game-chip game-chip--ok">Sesión activa</span>
+          <span class="game-chip game-chip--energy">{{ me.stats.matchesPlayed }} partidas online</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-panel" aria-labelledby="record-title">
+      <h2 id="record-title" class="game-panel__title">Resultados</h2>
+      <div class="record-grid">
+        <div class="game-stat game-stat--ok">
+          <span class="game-stat__label">Victorias</span>
+          <span class="game-stat__value">{{ me.stats.wins }}</span>
+        </div>
+        <div class="game-stat game-stat--danger">
+          <span class="game-stat__label">Derrotas</span>
+          <span class="game-stat__value">{{ me.stats.losses }}</span>
+        </div>
+        <div class="game-stat">
+          <span class="game-stat__label">Empates</span>
+          <span class="game-stat__value">{{ me.stats.draws }}</span>
+        </div>
+        <div class="game-stat">
+          <span class="game-stat__label">Partidas</span>
+          <span class="game-stat__value">{{ me.stats.matchesPlayed }}</span>
+        </div>
+      </div>
+      <a class="game-button game-button--ghost" routerLink="/stats">Ver historial completo</a>
+    </section>
+
+    <section class="game-panel" aria-labelledby="unlocked-title">
+      <div class="section-head">
+        <h2 id="unlocked-title" class="game-panel__title">Personajes desbloqueados</h2>
+        <span class="game-chip game-chip--ok">{{ unlocked().length }} / 12</span>
+      </div>
+      <ul class="roster-strip">
+        @for (character of unlocked(); track character.id) {
+          <li class="roster-strip__item">
+            <img [src]="character.image" alt="" loading="lazy" />
+            <span>{{ character.name }}</span>
+          </li>
+        }
+      </ul>
+      <a class="game-button game-button--ghost" routerLink="/characters">Abrir selección de personajes</a>
+    </section>
+
+    @if (nextUnlocks().length > 0) {
+      <section class="game-panel" aria-labelledby="next-title">
+        <h2 id="next-title" class="game-panel__title">Progreso de desbloqueo</h2>
+        <ul class="next-list">
+          @for (entry of nextUnlocks(); track entry.character.id) {
+            <li class="next-list__item">
+              <img [src]="entry.character.image" alt="" loading="lazy" />
+              <span class="next-list__name">{{ entry.character.name }}</span>
+              <span class="game-chip game-chip--warn">{{ entry.requiredWins }} victorias</span>
+              <span class="hint">{{ entry.requiredWins - me.stats.wins > 0 ? (entry.requiredWins - me.stats.wins) + ' restantes' : 'Listo para desbloquear' }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <section class="profile-actions">
+      @if (logoutError(); as message) {
+        <p class="alert alert--error" role="alert">{{ message }}</p>
+      }
+      <button type="button" class="game-button game-button--danger" [disabled]="loggingOut()" (click)="logout()">
+        {{ loggingOut() ? 'Cerrando sesión…' : 'Cerrar sesión' }}
+      </button>
+      <p class="hint">La cuenta y su progreso se conservan en PostgreSQL. El progreso local contra CPU es independiente.</p>
+    </section>
+  } @else if (auth.profileError()) {
+    <p class="alert alert--error" role="alert">No se pudo cargar tu perfil. Inténtalo más tarde.</p>
+    @if (logoutError(); as message) {
+      <p class="alert alert--error" role="alert">{{ message }}</p>
+    }
+    <a class="game-button game-button--ghost" routerLink="/login">Volver a iniciar sesión</a>
+  } @else {
+    <p class="alert" role="status">Cargando tu perfil…</p>
+  }
+</main>

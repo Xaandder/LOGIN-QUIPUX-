@@ -1,0 +1,138 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+  runtime             = "nodejs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Catálogo de personajes. Los datos de juego viven en @obp/shared; esta tabla
+/// conserva el identificador y el nombre para integridad referencial e índices.
+model Character {
+  id           String              @id
+  name         String
+  description  String
+  updatedAt    DateTime            @updatedAt
+  participants MatchParticipant[]
+  unlocked     UnlockedCharacter[]
+}
+
+model User {
+  id             String             @id @default(uuid())
+  googleSub      String             @unique
+  /// Identificador del usuario en Supabase Auth. Nullable para los usuarios creados
+  /// antes de adoptar Supabase; se enlaza en el primer login validado.
+  supabaseUserId String?            @unique
+  email          String             @unique
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  profile   Profile?
+  stats     PlayerStats?
+  unlocked  UnlockedCharacter[]
+  matches   MatchParticipant[]
+  results   MatchResult[]
+}
+
+model Profile {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  displayName String
+  avatarUrl   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PlayerStats {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  wins          Int      @default(0)
+  losses        Int      @default(0)
+  draws         Int      @default(0)
+  abandoned     Int      @default(0)
+  matchesPlayed Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UnlockedCharacter {
+  id          String    @id @default(uuid())
+  userId      String
+  characterId String
+  unlockedAt  DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  character   Character @relation(fields: [characterId], references: [id])
+
+  @@unique([userId, characterId])
+  @@index([userId])
+}
+
+enum MatchMode {
+  ONLINE
+}
+
+enum MatchStatus {
+  IN_PROGRESS
+  FINISHED
+  ABANDONED
+}
+
+enum EndReason {
+  KO
+  TIMEOUT
+  SURRENDER
+  DISCONNECT
+}
+
+model Match {
+  id             String             @id
+  mode           MatchMode          @default(ONLINE)
+  seed           Int
+  status         MatchStatus        @default(IN_PROGRESS)
+  winnerSeat     Int?
+  endReason      EndReason?
+  rewardsGranted Boolean            @default(false)
+  startedAt      DateTime           @default(now())
+  finishedAt     DateTime?
+  participants   MatchParticipant[]
+  results        MatchResult[]
+}
+
+model MatchParticipant {
+  id          String    @id @default(uuid())
+  matchId     String
+  userId      String
+  seat        Int
+  characterId String
+  match       Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  character   Character @relation(fields: [characterId], references: [id])
+
+  @@unique([matchId, seat])
+  @@unique([matchId, userId])
+  @@index([userId])
+}
+
+enum MatchResultType {
+  WIN
+  LOSS
+  DRAW
+  ABANDONED
+}
+
+model MatchResult {
+  id      String          @id @default(uuid())
+  matchId String
+  userId  String
+  result  MatchResultType
+  match   Match           @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, userId])
+  @@index([userId])
+}

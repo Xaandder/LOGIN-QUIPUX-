@@ -1,0 +1,144 @@
+:host {
+  display: block;
+}
+
+.detail {
+  align-content: start;
+  --fighter-primary: var(--gold);
+}
+
+.detail__head {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(245, 184, 46, 0.3);
+}
+
+.detail__name {
+  color: var(--gold);
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  text-shadow: 0 2px 0 var(--ink);
+}
+
+.detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.3rem 0 0;
+}
+
+.detail__body {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 130px) minmax(0, 1fr);
+  align-items: start;
+}
+
+.detail__art {
+  width: 100%;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 30%, rgba(245, 184, 46, 0.18), transparent 60%);
+}
+
+.detail__text p {
+  margin: 0 0 0.5rem;
+}
+
+.block {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(245, 184, 46, 0.3);
+}
+
+.block__title {
+  color: var(--gold-soft);
+  font-size: 1.05rem;
+}
+
+.block p {
+  margin: 0;
+}
+
+.stats {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.stats div {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: rgba(5, 13, 27, 0.72);
+}
+
+.stats dt {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stats dd {
+  margin: 0;
+  color: var(--gold-soft);
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+}
+
+.haki {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.moves {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.move {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  border-radius: 8px;
+  background: rgba(5, 13, 27, 0.72);
+}
+
+.move--ultimate {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(245, 184, 46, 0.14), rgba(5, 13, 27, 0.8));
+}
+
+.move__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.move__name {
+  color: #ffffff;
+  font-size: 0.98rem;
+}
+
+.move__meta,
+.move__effects {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 359px) {
+  .detail__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
