@@ -3,8 +3,11 @@
 # - frontend (Angular) is published as static files.
 # - backend (Express + Socket.IO + Prisma) runs on Netlify Server through
 #   netlify/server/index.mjs, which loads the compiled backend/dist.
+#   The root package.json lists the backend's runtime dependencies (same pinned
+#   versions as backend/package-lock.json) so the server bundler, which resolves
+#   packages from the repository root, can include them.
 [build]
-  command = "npm ci --prefix shared && npm ci --prefix backend && npm ci --prefix frontend && npm run build"
+  command = "npm ci && npm ci --prefix shared && npm ci --prefix backend && npm ci --prefix frontend && npm run build"
   publish = "frontend/dist/frontend/browser"
 
 [build.environment]
